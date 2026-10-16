@@ -16,15 +16,12 @@ function showHelpAndExit(errorMessage = '') {
   }
   console.log('📸 スライドキャプチャツール (capture-slides.js)\n');
   console.log('使い方:');
-  console.log('  node scripts/capture-slides.js --deck <デッキ名> [--page <ページ番号>]\n');
+  console.log('  node scripts/capture-slides.js [--dir <ディレクトリ>] [--page <ページ番号>]\n');
   console.log('使用例:');
-  console.log('  node scripts/capture-slides.js --deck sample            # sample デッキの全スライドを撮影');
-  console.log('  node scripts/capture-slides.js --deck sample --page 3   # sample デッキの3ページ目のみ撮影');
-  console.log('\n※ 位置引数は使用できません。必ず --deck を指定してください。');
-  console.log('\n利用可能なデッキ一覧:');
-  for (const deck of getAvailableDecks()) {
-    console.log(`  - ${deck}`);
-  }
+  console.log('  node scripts/capture-slides.js                       # カレントディレクトリの全スライドを撮影');
+  console.log('  node scripts/capture-slides.js --page 3              # 3ページ目のみ撮影');
+  console.log('  node scripts/capture-slides.js --dir ./docs/slides/topic --page 3');
+  console.log('\n※ ディレクトリ未指定時はカレントディレクトリを自動対象とします。');
   console.log('');
   process.exit(errorMessage ? 1 : 0);
 }
@@ -34,11 +31,12 @@ async function runCapture() {
   try {
     const parsed = parseArgs({
       options: {
+        dir: { type: 'string' },
         deck: { type: 'string', short: 'd' },
         page: { type: 'string', short: 'p' },
         help: { type: 'boolean', short: 'h' }
       },
-      allowPositionals: false // 位置引数を厳格に禁止
+      allowPositionals: false
     });
     values = parsed.values;
   } catch (err) {
@@ -49,15 +47,11 @@ async function runCapture() {
     showHelpAndExit();
   }
 
-  if (!values.deck) {
-    showHelpAndExit('--deck オプションは必須です。');
-  }
-
-  const deckArg = values.deck;
-  const targetDeckDir = resolveDeckDir(deckArg);
+  const targetPath = values.dir || values.deck;
+  const targetDeckDir = resolveDeckDir(targetPath);
 
   if (!targetDeckDir) {
-    showHelpAndExit(`指定されたデッキ "${deckArg}" が見つかりません。`);
+    showHelpAndExit(targetPath ? `指定されたディレクトリ "${targetPath}" が見つかりません。` : '有効なスライドディレクトリが見つかりません。--dir で指定してください。');
   }
 
   const deckName = path.basename(targetDeckDir);
@@ -86,10 +80,8 @@ async function runCapture() {
   if (targetPageArg) {
     const parsedNum = parseInt(targetPageArg, 10);
     if (!isNaN(parsedNum) && parsedNum >= 1 && parsedNum <= allSlideFiles.length) {
-      // 1-indexed の番号で指定
       targetSlideFiles = [allSlideFiles[parsedNum - 1]];
     } else {
-      // ファイル名の前方一致（例: "03" や "03_cards"）
       const matched = allSlideFiles.filter(f => f.startsWith(targetPageArg));
       if (matched.length > 0) {
         targetSlideFiles = matched;

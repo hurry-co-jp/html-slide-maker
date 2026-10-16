@@ -14,19 +14,11 @@ function showHelpAndExit(errorMessage = '') {
   console.log('スライド移動ツール (move.js)\n');
   console.log('指定したスライドを別の位置へ安全に移動し、間のスライド番号と設定を自動連動更新します。\n');
   console.log('使用方法:');
-  console.log('  node scripts/move.js --deck <デッキ名> --from <移動元番号> --to <移動先番号>\n');
+  console.log('  node scripts/move.js --from <移動元番号> --to <移動先番号> [--dir <ディレクトリ>]\n');
   console.log('使用例:');
-  console.log('  node scripts/move.js --deck sample --from 8 --to 3   # 8ページ目を3ページ目に移動（3〜7は後ろへシフト）');
-  console.log('  node scripts/move.js --deck sample --from 2 --to 5   # 2ページ目を5ページ目に移動（3〜5は前へシフト）');
-  console.log('\nオプション:');
-  console.log('  -d, --deck <名前>       対象のデッキ名 (必須)');
-  console.log('  -f, --from <番号>       移動元のスライド番号 (必須)');
-  console.log('  -t, --to <番号>         移動先のスライド番号 (必須)');
-  console.log('  -h, --help              ヘルプを表示');
-  console.log('\n利用可能なデッキ一覧:');
-  for (const deck of getAvailableDecks()) {
-    console.log(`  - ${deck}`);
-  }
+  console.log('  node scripts/move.js --from 8 --to 3   # 8ページ目を3ページ目に移動（3〜7は後ろへシフト）');
+  console.log('  node scripts/move.js --from 2 --to 5   # 2ページ目を5ページ目に移動（3〜5は前へシフト）');
+  console.log('\n※ ディレクトリ未指定時はカレントディレクトリを自動対象とします。');
   console.log('');
   process.exit(errorMessage ? 1 : 0);
 }
@@ -35,6 +27,7 @@ let values;
 try {
   const parsed = parseArgs({
     options: {
+      dir: { type: 'string' },
       deck: { type: 'string', short: 'd' },
       from: { type: 'string', short: 'f' },
       to: { type: 'string', short: 't' },
@@ -49,10 +42,6 @@ try {
 
 if (values.help) {
   showHelpAndExit();
-}
-
-if (!values.deck) {
-  showHelpAndExit('--deck オプションは必須です。');
 }
 
 if (!values.from) {
@@ -74,10 +63,10 @@ if (isNaN(toIndex) || toIndex <= 0) {
   showHelpAndExit('--to には 1 以上の整数を指定してください。');
 }
 
-const deckArg = values.deck;
-const targetDeckDir = resolveDeckDir(deckArg);
+const targetPath = values.dir || values.deck;
+const targetDeckDir = resolveDeckDir(targetPath);
 if (!targetDeckDir) {
-  showHelpAndExit(`指定されたデッキ "${deckArg}" が見つかりません。`);
+  showHelpAndExit(targetPath ? `指定されたディレクトリ "${targetPath}" が見つかりません。` : '有効なスライドディレクトリが見つかりません。--dir で指定してください。');
 }
 
 const deckName = path.basename(targetDeckDir);

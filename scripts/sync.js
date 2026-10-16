@@ -121,6 +121,14 @@ export function syncRuntimeFiles(targetDeckDir) {
       fs.copyFileSync(templateGitignore, destGitignore);
       console.log('  [自己修復] .gitignore を生成しました');
     }
+
+    // AGENTS.md の同期（存在しない場合のみ生成）
+    const templateAgents = path.join(templateDir, 'AGENTS.md');
+    const destAgents = path.join(targetDeckDir, 'AGENTS.md');
+    if (fs.existsSync(templateAgents) && !fs.existsSync(destAgents)) {
+      fs.copyFileSync(templateAgents, destAgents);
+      console.log('  [自己修復] AGENTS.md を生成しました');
+    }
   }
 
   // 2. 運用スクリプト群の同期（大元スキル自身と対象ディレクトリが異なる場合のみ同期）
@@ -132,6 +140,8 @@ export function syncRuntimeFiles(targetDeckDir) {
       'export-pdf.js',
       'check-slides.js',
       'shift.js',
+      'move.js',
+      'capture-slides.js',
       'import-builder.js'
     ];
 
