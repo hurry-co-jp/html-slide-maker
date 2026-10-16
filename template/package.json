@@ -1,0 +1,15 @@
+{
+  "name": "html-slide-deck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "自己完結型HTMLスライドデッキ",
+  "scripts": {
+    "viewer": "node scripts/dev-server.js",
+    "sync": "node scripts/sync.js",
+    "export-pdf": "node scripts/export-pdf.js",
+    "check": "node scripts/check-slides.js",
+    "shift": "node scripts/shift.js",
+    "dev": "node scripts/dev-server.js"
+  }
+}

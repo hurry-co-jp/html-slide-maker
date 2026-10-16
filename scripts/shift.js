@@ -12,15 +12,11 @@ function showHelpAndExit(errorMessage = '') {
     console.error(`エラー: ${errorMessage}\n`);
   }
   console.log('使用方法:');
-  console.log('  スライド途中挿入: node scripts/shift.js insert --deck <デッキ名> --index <挿入番号> [--slug <識別名>]');
-  console.log('    例: node scripts/shift.js insert --deck sample --index 5 --slug topic_detail');
-  console.log('  スライド削除:     node scripts/shift.js remove --deck <デッキ名> --index <削除番号>');
-  console.log('    例: node scripts/shift.js remove --deck sample --index 5');
-  console.log('\n※ 位置引数は使用できません。必ず --deck と --index を指定してください。');
-  console.log('\n利用可能なデッキ一覧:');
-  for (const deck of getAvailableDecks()) {
-    console.log(`  - ${deck}`);
-  }
+  console.log('  スライド途中挿入: node scripts/shift.js insert --index <挿入番号> [--slug <識別名>] [--dir <ディレクトリ>]');
+  console.log('    例: node scripts/shift.js insert --index 5 --slug topic_detail');
+  console.log('  スライド削除:     node scripts/shift.js remove --index <削除番号> [--dir <ディレクトリ>]');
+  console.log('    例: node scripts/shift.js remove --index 5');
+  console.log('\n※ ディレクトリ未指定時はカレントディレクトリを自動対象とします。');
   process.exit(1);
 }
 
@@ -52,8 +48,9 @@ if (values.help) {
 }
 
 const targetPath = values.dir || values.deck;
-if (!targetPath) {
-  showHelpAndExit('--dir または --deck オプションは必須です。');
+const targetDeckDir = resolveDeckDir(targetPath);
+if (!targetDeckDir) {
+  showHelpAndExit(targetPath ? `指定されたディレクトリ "${targetPath}" が見つかりません。` : '有効なスライドディレクトリが見つかりません。--dir で指定してください。');
 }
 
 if (!values.index) {
@@ -65,13 +62,8 @@ if (isNaN(targetIndex) || targetIndex <= 0) {
   showHelpAndExit('--index には 1 以上の整数を指定してください。');
 }
 
-const deckArg = targetPath;
 const slideSlug = values.slug || 'new_slide';
 
-const targetDeckDir = resolveDeckDir(deckArg);
-if (!targetDeckDir) {
-  showHelpAndExit(`指定されたデッキ "${deckArg}" が見つかりません。`);
-}
 
 const slidesDir = path.join(targetDeckDir, 'slides');
 

@@ -5,12 +5,37 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// slide-maker ルートディレクトリ
-const rootDir = path.resolve(__dirname, '..');
-const templateDir = path.join(rootDir, 'template');
+/**
+ * 大元の slide-maker スキルディレクトリを探索・特定する
+ */
+export function findSkillRootDir() {
+  // 1. 自身の親ディレクトリに template/index.html があるか
+  const parent = path.resolve(__dirname, '..');
+  if (fs.existsSync(path.join(parent, 'template', 'index.html'))) {
+    return parent;
+  }
+
+  // 2. カレントディレクトリまたは __dirname から上位階層を走査して .agent/skills/slide-maker を探す
+  for (const startPath of [__dirname, process.cwd()]) {
+    let curr = startPath;
+    while (curr && curr !== path.dirname(curr)) {
+      const candidate = path.join(curr, '.agent', 'skills', 'slide-maker');
+      if (fs.existsSync(path.join(candidate, 'template', 'index.html'))) {
+        return candidate;
+      }
+      curr = path.dirname(curr);
+    }
+  }
+
+  return parent;
+}
+
+const skillRootDir = findSkillRootDir();
+const templateDir = path.join(skillRootDir, 'template');
+const skillScriptsDir = path.join(skillRootDir, 'scripts');
 
 export function getAvailableDecks() {
-  const localDeckBase = path.join(rootDir, 'deck');
+  const localDeckBase = path.join(skillRootDir, 'deck');
   if (!fs.existsSync(localDeckBase)) return [];
   return fs.readdirSync(localDeckBase)
     .filter(f => {
@@ -19,21 +44,33 @@ export function getAvailableDecks() {
     });
 }
 
+/**
+ * 対象スライドディレクトリを解決する
+ * 引数が指定されていない場合は、カレントディレクトリ（process.cwd()）を自動判定
+ */
 export function resolveDeckDir(deckArg) {
-  if (!deckArg) return null;
+  const target = deckArg || '.';
+  const directPath = path.resolve(process.cwd(), target);
 
-  // フルパスまたは相対パスが指定された場合
-  const directPath = path.resolve(process.cwd(), deckArg);
   if (fs.existsSync(directPath) && fs.statSync(directPath).isDirectory()) {
-    return directPath;
+    // slides/ または index.html があればスライドディレクトリと確定
+    if (fs.existsSync(path.join(directPath, 'slides')) || fs.existsSync(path.join(directPath, 'index.html'))) {
+      return directPath;
+    }
+    // 明示的に指定されたパスならそのまま返す
+    if (deckArg) {
+      return directPath;
+    }
   }
 
   // deck/<name> の形式（ローカルデッキディレクトリが存在する場合）
-  const localDeckBase = path.join(rootDir, 'deck');
-  if (fs.existsSync(localDeckBase)) {
-    const namedPath = path.join(localDeckBase, deckArg);
-    if (fs.existsSync(namedPath) && fs.statSync(namedPath).isDirectory()) {
-      return namedPath;
+  if (deckArg) {
+    const localDeckBase = path.join(skillRootDir, 'deck');
+    if (fs.existsSync(localDeckBase)) {
+      const namedPath = path.join(localDeckBase, deckArg);
+      if (fs.existsSync(namedPath) && fs.statSync(namedPath).isDirectory()) {
+        return namedPath;
+      }
     }
   }
 
@@ -41,47 +78,80 @@ export function resolveDeckDir(deckArg) {
 }
 
 /**
- * テンプレート側の最新ランタイム（CSS / JS）と対象ディレクトリを同期する
+ * テンプレート側の最新ランタイム（CSS / JS / スクリプト群 / package.json）と対象ディレクトリを同期する
  */
 export function syncRuntimeFiles(targetDeckDir) {
-  if (!fs.existsSync(templateDir)) return;
+  // 1. 基幹ランタイム（CSS / JS）の同期
+  if (fs.existsSync(templateDir)) {
+    const runtimeFiles = [
+      { src: 'css/base.css', dest: 'css/base.css' },
+      { src: 'css/style.css', dest: 'css/style.css' },
+      { src: 'js/slide.js', dest: 'js/slide.js' }
+    ];
 
-  const filesToSync = [
-    { src: 'css/base.css', dest: 'css/base.css' },
-    { src: 'css/style.css', dest: 'css/style.css' },
-    { src: 'js/slide.js', dest: 'js/slide.js' }
-  ];
+    for (const item of runtimeFiles) {
+      const srcFile = path.join(templateDir, item.src);
+      const destFile = path.join(targetDeckDir, item.dest);
 
-  for (const item of filesToSync) {
-    const srcFile = path.join(templateDir, item.src);
-    const destFile = path.join(targetDeckDir, item.dest);
+      if (fs.existsSync(srcFile)) {
+        const destDir = path.dirname(destFile);
+        if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
 
-    if (fs.existsSync(srcFile) && fs.existsSync(destFile)) {
-      const srcContent = fs.readFileSync(srcFile, 'utf-8');
-      const destContent = fs.readFileSync(destFile, 'utf-8');
-      if (srcContent !== destContent) {
-        fs.writeFileSync(destFile, srcContent, 'utf-8');
-        console.log(`  [ランタイム自己修復] ${item.dest} を最新テンプレートに同期しました`);
+        const srcContent = fs.readFileSync(srcFile, 'utf-8');
+        const destContent = fs.existsSync(destFile) ? fs.readFileSync(destFile, 'utf-8') : null;
+        if (srcContent !== destContent) {
+          fs.writeFileSync(destFile, srcContent, 'utf-8');
+          console.log(`  [ランタイム自己修復] ${item.dest} を最新に同期しました`);
+        }
+      }
+    }
+
+    // package.json の同期（存在しない場合のみ生成）
+    const templatePkg = path.join(templateDir, 'package.json');
+    const destPkg = path.join(targetDeckDir, 'package.json');
+    if (fs.existsSync(templatePkg) && !fs.existsSync(destPkg)) {
+      fs.copyFileSync(templatePkg, destPkg);
+      console.log('  [自己修復] package.json を生成しました');
+    }
+  }
+
+  // 2. 運用スクリプト群の同期（大元スキル自身と対象ディレクトリが異なる場合のみ同期）
+  const targetScriptsDir = path.join(targetDeckDir, 'scripts');
+  if (fs.existsSync(skillScriptsDir) && path.resolve(targetDeckDir) !== path.resolve(skillRootDir)) {
+    const scriptsToSync = [
+      'dev-server.js',
+      'sync.js',
+      'export-pdf.js',
+      'check-slides.js',
+      'shift.js',
+      'import-builder.js'
+    ];
+
+    if (!fs.existsSync(targetScriptsDir)) {
+      fs.mkdirSync(targetScriptsDir, { recursive: true });
+    }
+
+    for (const scriptName of scriptsToSync) {
+      const srcScript = path.join(skillScriptsDir, scriptName);
+      const destScript = path.join(targetScriptsDir, scriptName);
+
+      if (fs.existsSync(srcScript)) {
+        const srcContent = fs.readFileSync(srcScript, 'utf-8');
+        const destContent = fs.existsSync(destScript) ? fs.readFileSync(destScript, 'utf-8') : null;
+        if (srcContent !== destContent) {
+          fs.writeFileSync(destScript, srcContent, 'utf-8');
+          console.log(`  [スクリプト自己修復] scripts/${scriptName} を最新に同期しました`);
+        }
       }
     }
   }
 }
 
 export async function runSync(deckArg) {
-  if (!deckArg) {
-    // 引数未指定の場合は、カレントディレクトリ自体がスライドディレクトリ（slides/ がある）かチェック
-    const cwdSlides = path.join(process.cwd(), 'slides');
-    if (fs.existsSync(cwdSlides) && fs.statSync(cwdSlides).isDirectory()) {
-      await runSyncSingle(process.cwd());
-      return;
-    }
-    console.error('エラー: 同期対象のスライドディレクトリが指定されていません。--dir または --deck を指定してください。');
-    process.exit(1);
-  }
-
   const targetDeckDir = resolveDeckDir(deckArg);
   if (!targetDeckDir) {
-    console.error(`エラー: 指定されたディレクトリ "${deckArg}" が見つかりません。`);
+    console.error('エラー: 有効なスライドディレクトリが見つかりません。');
+    console.error('スライドディレクトリ内で実行するか、--dir でパスを指定してください。');
     process.exit(1);
   }
 
@@ -92,11 +162,11 @@ async function runSyncSingle(targetDeckDir) {
   const deckName = path.basename(targetDeckDir);
 
   console.log('========================================');
-  console.log(`スライド設定・連番の自動同期を開始します: ${deckName}`);
+  console.log(`スライド設定・連番・自己修復の自動同期を開始: ${deckName}`);
   console.log(`対象ディレクトリ: ${targetDeckDir}`);
   console.log('========================================');
 
-  // ランタイム（CSS/JS）の自動同期
+  // ランタイム（CSS/JS/スクリプト/package.json）の自動同期
   syncRuntimeFiles(targetDeckDir);
 
   const slidesDir = path.join(targetDeckDir, 'slides');
@@ -134,15 +204,19 @@ async function runSyncSingle(targetDeckDir) {
     prevNum = num;
   }
 
-  // 2. 既存の slide_config.js からメタ情報（skipPdf, isDemo 等）を退避
+  // 2. 既存の slide_config.js からメタ情報（skipPdf, isDemo, pdfFileName 等）を退避
   let existingSlidesMap = new Map();
   let deckTitle = deckName;
+  let pdfFileName = null;
 
   if (fs.existsSync(configJsPath)) {
     try {
       const configModule = await import(`file://${configJsPath}?t=${Date.now()}`);
       if (configModule.slideDeckConfig) {
         deckTitle = configModule.slideDeckConfig.deckTitle || deckTitle;
+        if (configModule.slideDeckConfig.pdfFileName) {
+          pdfFileName = configModule.slideDeckConfig.pdfFileName;
+        }
         const exSlides = configModule.slideDeckConfig.slides || [];
         for (const s of exSlides) {
           if (typeof s === 'object' && s.url) {
@@ -198,7 +272,7 @@ async function runSyncSingle(targetDeckDir) {
  */
 export const slideDeckConfig = {
   deckTitle: ${JSON.stringify(deckTitle)},
-  slides: ${JSON.stringify(updatedSlides, null, 2)}
+${pdfFileName ? `  pdfFileName: ${JSON.stringify(pdfFileName)},\n` : ''}  slides: ${JSON.stringify(updatedSlides, null, 2)}
 };
 `;
   fs.writeFileSync(configJsPath, newConfigJsContent, 'utf-8');
@@ -220,8 +294,17 @@ export const slideDeckConfig = {
   console.log('同期が完了しました。\n');
 }
 
-// 直接実行された場合
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// 直接実行された場合（シンボリックリンク経由も考慮）
+function isDirectRun() {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return process.argv[1] === fileURLToPath(import.meta.url);
+  }
+}
+
+if (isDirectRun()) {
   let values;
   try {
     const { parseArgs } = await import('node:util');
@@ -237,15 +320,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } catch (err) {
     console.error(`エラー: ${err.message}\n`);
     console.log('使用方法:');
-    console.log('  node scripts/sync.js --dir <スライドディレクトリパス>');
-    console.log('  node scripts/sync.js --deck <スライドディレクトリパス>');
+    console.log('  node scripts/sync.js [--dir <スライドディレクトリパス>]');
     process.exit(1);
   }
 
   if (values.help) {
     console.log('使用方法:');
-    console.log('  node scripts/sync.js --dir <スライドディレクトリパス>');
-    console.log('  node scripts/sync.js --deck <スライドディレクトリパス>');
+    console.log('  node scripts/sync.js [--dir <スライドディレクトリパス>]');
+    console.log('※ ディレクトリ未指定時はカレントディレクトリを自動対象とします。');
     process.exit(0);
   }
 

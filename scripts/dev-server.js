@@ -7,6 +7,8 @@ import { parseArgs } from 'node:util';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+import { resolveDeckDir } from './sync.js';
+
 let targetDir = process.cwd();
 let targetPort = 0; // 0 は OS 自動割当
 let autoExitMinutes = 15; // 15分アイドルで自動終了
@@ -26,14 +28,19 @@ try {
     console.log('使用方法:');
     console.log('  node scripts/dev-server.js [--dir <ディレクトリ>] [--port <ポート>] [--timeout <分>]');
     console.log('例:');
+    console.log('  node scripts/dev-server.js');
     console.log('  node scripts/dev-server.js --dir ./docs/slides/my-topic');
-    console.log('  node scripts/dev-server.js --dir ./docs/slides/my-topic --port 3000\n');
+    console.log('  node scripts/dev-server.js --port 3000\n');
+    console.log('※ ディレクトリ未指定時はカレントディレクトリを自動対象とします。');
     console.log('※ ポート未指定時は空きポートが自動割当されます。');
     console.log('※ 15分間アクセスがない場合、プロセスは自動終了します。');
     process.exit(0);
   }
 
-  if (values.dir) {
+  const resolved = resolveDeckDir(values.dir);
+  if (resolved) {
+    targetDir = resolved;
+  } else if (values.dir) {
     targetDir = path.resolve(process.cwd(), values.dir);
   }
   if (values.port) {

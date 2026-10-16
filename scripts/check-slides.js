@@ -14,15 +14,12 @@ function showHelpAndExit(errorMessage = '') {
     console.error(`エラー: ${errorMessage}\n`);
   }
   console.log('使用方法:');
-  console.log('  node scripts/check-slides.js --deck <デッキ名> [--browser]');
+  console.log('  node scripts/check-slides.js [--dir <ディレクトリ>] [--browser]');
   console.log('例:');
-  console.log('  node scripts/check-slides.js --deck sample');
-  console.log('  node scripts/check-slides.js --deck sample --browser');
-  console.log('\n※ 位置引数は使用できません。必ず --deck を指定してください。');
-  console.log('\n利用可能なデッキ一覧:');
-  for (const deck of getAvailableDecks()) {
-    console.log(`  - ${deck}`);
-  }
+  console.log('  node scripts/check-slides.js');
+  console.log('  node scripts/check-slides.js --browser');
+  console.log('  node scripts/check-slides.js --dir ./docs/slides/my-topic');
+  console.log('\n※ ディレクトリ未指定時はカレントディレクトリを自動対象とします。');
   process.exit(1);
 }
 
@@ -47,16 +44,10 @@ if (values.help) {
 }
 
 const targetPath = values.dir || values.deck;
-if (!targetPath) {
-  showHelpAndExit('--dir または --deck オプションは必須です。');
-}
-
 const isBrowserMode = Boolean(values.browser);
-const deckArg = targetPath;
-
-const targetDeckDir = resolveDeckDir(deckArg);
+const targetDeckDir = resolveDeckDir(targetPath);
 if (!targetDeckDir) {
-  showHelpAndExit(`指定されたディレクトリ "${deckArg}" が見つかりません。`);
+  showHelpAndExit(targetPath ? `指定されたディレクトリ "${targetPath}" が見つかりません。` : '有効なスライドディレクトリが見つかりません。--dir で指定してください。');
 }
 
 const configJsPath = path.join(targetDeckDir, 'slide_config.js');
