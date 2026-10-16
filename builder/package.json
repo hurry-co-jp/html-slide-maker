@@ -1,0 +1,11 @@
+{
+  "name": "slide-builder",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.0",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "test": "node test-runner.mjs"
+  }
+}

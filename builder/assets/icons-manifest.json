@@ -1,0 +1,394 @@
+[
+  {
+    "id": "lucide-server",
+    "name": "server",
+    "label": "サーバー",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/server.svg"
+  },
+  {
+    "id": "lucide-database",
+    "name": "database",
+    "label": "データベース",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/database.svg"
+  },
+  {
+    "id": "lucide-cloud",
+    "name": "cloud",
+    "label": "クラウド",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/cloud.svg"
+  },
+  {
+    "id": "lucide-cpu",
+    "name": "cpu",
+    "label": "CPU / 演算",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/cpu.svg"
+  },
+  {
+    "id": "lucide-hard-drive",
+    "name": "hard-drive",
+    "label": "ストレージ",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/hard-drive.svg"
+  },
+  {
+    "id": "lucide-network",
+    "name": "network",
+    "label": "ネットワーク",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/network.svg"
+  },
+  {
+    "id": "lucide-wifi",
+    "name": "wifi",
+    "label": "Wi-Fi 通信",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/wifi.svg"
+  },
+  {
+    "id": "lucide-router",
+    "name": "router",
+    "label": "ルーター",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/router.svg"
+  },
+  {
+    "id": "lucide-layers",
+    "name": "layers",
+    "label": "レイヤー / スタック",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/layers.svg"
+  },
+  {
+    "id": "lucide-boxes",
+    "name": "boxes",
+    "label": "クラスタ / 複数コンテナ",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/boxes.svg"
+  },
+  {
+    "id": "lucide-box",
+    "name": "box",
+    "label": "コンテナ / モジュール",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/box.svg"
+  },
+  {
+    "id": "lucide-monitor",
+    "name": "monitor",
+    "label": "PC / モニター",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/monitor.svg"
+  },
+  {
+    "id": "lucide-laptop",
+    "name": "laptop",
+    "label": "ノートPC",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/laptop.svg"
+  },
+  {
+    "id": "lucide-smartphone",
+    "name": "smartphone",
+    "label": "スマートフォン",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/smartphone.svg"
+  },
+  {
+    "id": "lucide-tablet",
+    "name": "tablet",
+    "label": "タブレット",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/tablet.svg"
+  },
+  {
+    "id": "lucide-user",
+    "name": "user",
+    "label": "ユーザー",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/user.svg"
+  },
+  {
+    "id": "lucide-users",
+    "name": "users",
+    "label": "チーム / 複数人",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/users.svg"
+  },
+  {
+    "id": "lucide-user-check",
+    "name": "user-check",
+    "label": "認証ユーザー",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/user-check.svg"
+  },
+  {
+    "id": "lucide-building",
+    "name": "building",
+    "label": "組織 / オフィス",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/building.svg"
+  },
+  {
+    "id": "lucide-shield",
+    "name": "shield",
+    "label": "セキュリティ / 防壁",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/shield.svg"
+  },
+  {
+    "id": "lucide-shield-check",
+    "name": "shield-check",
+    "label": "セキュリティ検証済",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/shield-check.svg"
+  },
+  {
+    "id": "lucide-lock",
+    "name": "lock",
+    "label": "暗号化 / ロック",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/lock.svg"
+  },
+  {
+    "id": "lucide-unlock",
+    "name": "unlock",
+    "label": "ロック解除",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/unlock.svg"
+  },
+  {
+    "id": "lucide-key",
+    "name": "key",
+    "label": "認証キー / 鍵",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/key.svg"
+  },
+  {
+    "id": "lucide-terminal",
+    "name": "terminal",
+    "label": "ターミナル / CLI",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/terminal.svg"
+  },
+  {
+    "id": "lucide-code-2",
+    "name": "code-2",
+    "label": "ソースコード",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/code-2.svg"
+  },
+  {
+    "id": "lucide-git-branch",
+    "name": "git-branch",
+    "label": "Git ブランチ",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/git-branch.svg"
+  },
+  {
+    "id": "lucide-git-pull-request",
+    "name": "git-pull-request",
+    "label": "プルリクエスト",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/git-pull-request.svg"
+  },
+  {
+    "id": "lucide-git-commit",
+    "name": "git-commit",
+    "label": "Git コミット",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/git-commit.svg"
+  },
+  {
+    "id": "lucide-workflow",
+    "name": "workflow",
+    "label": "ワークフロー / CI・CD",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/workflow.svg"
+  },
+  {
+    "id": "lucide-settings",
+    "name": "settings",
+    "label": "設定 / 歯車",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/settings.svg"
+  },
+  {
+    "id": "lucide-sliders",
+    "name": "sliders",
+    "label": "パラメータ設定",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/sliders.svg"
+  },
+  {
+    "id": "lucide-file-text",
+    "name": "file-text",
+    "label": "ドキュメント / 仕様書",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/file-text.svg"
+  },
+  {
+    "id": "lucide-files",
+    "name": "files",
+    "label": "複数ドキュメント",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/files.svg"
+  },
+  {
+    "id": "lucide-folder",
+    "name": "folder",
+    "label": "フォルダ",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/folder.svg"
+  },
+  {
+    "id": "lucide-table",
+    "name": "table",
+    "label": "データテーブル / 表",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/table.svg"
+  },
+  {
+    "id": "lucide-activity",
+    "name": "activity",
+    "label": "メトリクス / ログ",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/activity.svg"
+  },
+  {
+    "id": "lucide-bar-chart-3",
+    "name": "bar-chart-3",
+    "label": "グラフ / 分析",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/bar-chart-3.svg"
+  },
+  {
+    "id": "lucide-globe",
+    "name": "globe",
+    "label": "Web / インターネット",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/globe.svg"
+  },
+  {
+    "id": "lucide-share-2",
+    "name": "share-2",
+    "label": "API連携 / 共有",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/share-2.svg"
+  },
+  {
+    "id": "lucide-external-link",
+    "name": "external-link",
+    "label": "外部連携",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/external-link.svg"
+  },
+  {
+    "id": "lucide-mail",
+    "name": "mail",
+    "label": "メール",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/mail.svg"
+  },
+  {
+    "id": "lucide-message-square",
+    "name": "message-square",
+    "label": "チャット / メモ",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/message-square.svg"
+  },
+  {
+    "id": "lucide-bell",
+    "name": "bell",
+    "label": "通知 / アラート",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/bell.svg"
+  },
+  {
+    "id": "lucide-check-circle-2",
+    "name": "check-circle-2",
+    "label": "成功 / OK",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/check-circle-2.svg"
+  },
+  {
+    "id": "lucide-x-circle",
+    "name": "x-circle",
+    "label": "失敗 / NG",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/x-circle.svg"
+  },
+  {
+    "id": "lucide-alert-triangle",
+    "name": "alert-triangle",
+    "label": "注意 / 警告",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/alert-triangle.svg"
+  },
+  {
+    "id": "lucide-alert-circle",
+    "name": "alert-circle",
+    "label": "エラー / 異常",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/alert-circle.svg"
+  },
+  {
+    "id": "lucide-help-circle",
+    "name": "help-circle",
+    "label": "疑問 / 検討",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/help-circle.svg"
+  },
+  {
+    "id": "lucide-zap",
+    "name": "zap",
+    "label": "高速 / イベント",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/zap.svg"
+  },
+  {
+    "id": "lucide-clock",
+    "name": "clock",
+    "label": "スケジュール / 時間",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/clock.svg"
+  },
+  {
+    "id": "lucide-refresh-cw",
+    "name": "refresh-cw",
+    "label": "同期 / 更新",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/refresh-cw.svg"
+  },
+  {
+    "id": "lucide-arrow-right",
+    "name": "arrow-right",
+    "label": "矢印（右）",
+    "category": "接続",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-right.svg"
+  },
+  {
+    "id": "lucide-arrow-down",
+    "name": "arrow-down",
+    "label": "矢印（下）",
+    "category": "接続",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/arrow-down.svg"
+  },
+  {
+    "id": "lucide-link",
+    "name": "link",
+    "label": "接続 / リンク",
+    "category": "接続",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/link.svg"
+  },
+  {
+    "id": "lucide-search",
+    "name": "search",
+    "label": "検索",
+    "category": "ツール",
+    "src": "https://cdn.jsdelivr.net/npm/lucide-static@latest/icons/search.svg"
+  }
+]

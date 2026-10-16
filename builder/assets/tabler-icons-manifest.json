@@ -1,0 +1,387 @@
+[
+  {
+    "id": "tabler-server",
+    "name": "server",
+    "label": "サーバー",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/server.svg"
+  },
+  {
+    "id": "tabler-database",
+    "name": "database",
+    "label": "データベース",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/database.svg"
+  },
+  {
+    "id": "tabler-cloud",
+    "name": "cloud",
+    "label": "クラウド",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/cloud.svg"
+  },
+  {
+    "id": "tabler-cpu",
+    "name": "cpu",
+    "label": "CPU / 演算",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/cpu.svg"
+  },
+  {
+    "id": "tabler-hard-drive",
+    "name": "device-floppy",
+    "label": "ストレージ",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/device-floppy.svg"
+  },
+  {
+    "id": "tabler-network",
+    "name": "network",
+    "label": "ネットワーク",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/network.svg"
+  },
+  {
+    "id": "tabler-wifi",
+    "name": "wifi",
+    "label": "Wi-Fi 通信",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/wifi.svg"
+  },
+  {
+    "id": "tabler-router",
+    "name": "router",
+    "label": "ルーター",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/router.svg"
+  },
+  {
+    "id": "tabler-layers",
+    "name": "layers-intersect",
+    "label": "レイヤー / スタック",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/layers-intersect.svg"
+  },
+  {
+    "id": "tabler-boxes",
+    "name": "packages",
+    "label": "クラスタ / 複数コンテナ",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/packages.svg"
+  },
+  {
+    "id": "tabler-box",
+    "name": "box",
+    "label": "コンテナ / モジュール",
+    "category": "インフラ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/box.svg"
+  },
+  {
+    "id": "tabler-monitor",
+    "name": "device-desktop",
+    "label": "PC / モニター",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/device-desktop.svg"
+  },
+  {
+    "id": "tabler-laptop",
+    "name": "device-laptop",
+    "label": "ノートPC",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/device-laptop.svg"
+  },
+  {
+    "id": "tabler-smartphone",
+    "name": "device-mobile",
+    "label": "スマートフォン",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/device-mobile.svg"
+  },
+  {
+    "id": "tabler-tablet",
+    "name": "device-tablet",
+    "label": "タブレット",
+    "category": "端末",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/device-tablet.svg"
+  },
+  {
+    "id": "tabler-user",
+    "name": "user",
+    "label": "ユーザー",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/user.svg"
+  },
+  {
+    "id": "tabler-users",
+    "name": "users",
+    "label": "チーム / 複数人",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/users.svg"
+  },
+  {
+    "id": "tabler-user-check",
+    "name": "user-check",
+    "label": "認証ユーザー",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/user-check.svg"
+  },
+  {
+    "id": "tabler-building",
+    "name": "building",
+    "label": "組織 / オフィス",
+    "category": "ユーザー",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/building.svg"
+  },
+  {
+    "id": "tabler-shield",
+    "name": "shield",
+    "label": "セキュリティ / 防壁",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/shield.svg"
+  },
+  {
+    "id": "tabler-shield-check",
+    "name": "shield-check",
+    "label": "セキュリティ検証済",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/shield-check.svg"
+  },
+  {
+    "id": "tabler-lock",
+    "name": "lock",
+    "label": "暗号化 / ロック",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/lock.svg"
+  },
+  {
+    "id": "tabler-unlock",
+    "name": "lock-open",
+    "label": "ロック解除",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/lock-open.svg"
+  },
+  {
+    "id": "tabler-key",
+    "name": "key",
+    "label": "認証キー / 鍵",
+    "category": "セキュリティ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/key.svg"
+  },
+  {
+    "id": "tabler-terminal",
+    "name": "terminal-2",
+    "label": "ターミナル / CLI",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/terminal-2.svg"
+  },
+  {
+    "id": "tabler-code",
+    "name": "code",
+    "label": "ソースコード",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/code.svg"
+  },
+  {
+    "id": "tabler-git-branch",
+    "name": "git-branch",
+    "label": "Git ブランチ",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/git-branch.svg"
+  },
+  {
+    "id": "tabler-git-pull-request",
+    "name": "git-pull-request",
+    "label": "プルリクエスト",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/git-pull-request.svg"
+  },
+  {
+    "id": "tabler-git-commit",
+    "name": "git-commit",
+    "label": "Git コミット",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/git-commit.svg"
+  },
+  {
+    "id": "tabler-settings",
+    "name": "settings",
+    "label": "設定 / 歯車",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/settings.svg"
+  },
+  {
+    "id": "tabler-sliders",
+    "name": "adjustments",
+    "label": "パラメータ設定",
+    "category": "開発",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/adjustments.svg"
+  },
+  {
+    "id": "tabler-file-text",
+    "name": "file-text",
+    "label": "ドキュメント / 仕様書",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/file-text.svg"
+  },
+  {
+    "id": "tabler-files",
+    "name": "files",
+    "label": "複数ドキュメント",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/files.svg"
+  },
+  {
+    "id": "tabler-folder",
+    "name": "folder",
+    "label": "フォルダ",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/folder.svg"
+  },
+  {
+    "id": "tabler-table",
+    "name": "table",
+    "label": "データテーブル / 表",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/table.svg"
+  },
+  {
+    "id": "tabler-activity",
+    "name": "activity",
+    "label": "メトリクス / ログ",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/activity.svg"
+  },
+  {
+    "id": "tabler-chart-bar",
+    "name": "chart-bar",
+    "label": "グラフ / 分析",
+    "category": "データ",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/chart-bar.svg"
+  },
+  {
+    "id": "tabler-world",
+    "name": "world",
+    "label": "Web / インターネット",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/world.svg"
+  },
+  {
+    "id": "tabler-share",
+    "name": "share",
+    "label": "API連携 / 共有",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/share.svg"
+  },
+  {
+    "id": "tabler-external-link",
+    "name": "external-link",
+    "label": "外部連携",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/external-link.svg"
+  },
+  {
+    "id": "tabler-mail",
+    "name": "mail",
+    "label": "メール",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/mail.svg"
+  },
+  {
+    "id": "tabler-message",
+    "name": "message-2",
+    "label": "チャット / メモ",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/message-2.svg"
+  },
+  {
+    "id": "tabler-bell",
+    "name": "bell",
+    "label": "通知 / アラート",
+    "category": "通信",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/bell.svg"
+  },
+  {
+    "id": "tabler-check",
+    "name": "circle-check",
+    "label": "成功 / OK",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/circle-check.svg"
+  },
+  {
+    "id": "tabler-x",
+    "name": "circle-x",
+    "label": "失敗 / NG",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/circle-x.svg"
+  },
+  {
+    "id": "tabler-alert-triangle",
+    "name": "alert-triangle",
+    "label": "注意 / 警告",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/alert-triangle.svg"
+  },
+  {
+    "id": "tabler-alert-circle",
+    "name": "alert-circle",
+    "label": "エラー / 異常",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/alert-circle.svg"
+  },
+  {
+    "id": "tabler-help-circle",
+    "name": "help-circle",
+    "label": "疑問 / 検討",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/help-circle.svg"
+  },
+  {
+    "id": "tabler-bolt",
+    "name": "bolt",
+    "label": "高速 / イベント",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/bolt.svg"
+  },
+  {
+    "id": "tabler-clock",
+    "name": "clock",
+    "label": "スケジュール / 時間",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/clock.svg"
+  },
+  {
+    "id": "tabler-refresh",
+    "name": "refresh",
+    "label": "同期 / 更新",
+    "category": "状態",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/refresh.svg"
+  },
+  {
+    "id": "tabler-arrow-right",
+    "name": "arrow-right",
+    "label": "矢印（右）",
+    "category": "接続",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/arrow-right.svg"
+  },
+  {
+    "id": "tabler-arrow-down",
+    "name": "arrow-down",
+    "label": "矢印（下）",
+    "category": "接続",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/arrow-down.svg"
+  },
+  {
+    "id": "tabler-link",
+    "name": "link",
+    "label": "接続 / リンク",
+    "category": "接続",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/link.svg"
+  },
+  {
+    "id": "tabler-search",
+    "name": "search",
+    "label": "検索",
+    "category": "ツール",
+    "src": "https://cdn.jsdelivr.net/npm/@tabler/icons@latest/icons/outline/search.svg"
+  }
+]

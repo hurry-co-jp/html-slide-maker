@@ -1,0 +1,15 @@
+{
+  "name": "slide-maker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "スキャフォールド型HTMLスライド制作スキルおよび運用エンジン",
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "sync": "node scripts/sync.js",
+    "shift": "node scripts/shift.js",
+    "export-pdf": "node scripts/export-pdf.js",
+    "check": "node scripts/check-slides.js",
+    "builder": "node builder/dev-server.js"
+  }
+}

@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スライドビルダー</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- 上部メインツールバー -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="3" rx="2"/><path d="M7 21h10"/><path d="M12 17v4"/></svg>
+          <span class="brand-title">スライドビルダー</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- スライドサイズ開閉式ポップオーバー -->
+        <div class="size-dropdown-wrapper" id="size-dropdown-wrapper">
+          <button type="button" class="btn-size-toggle" id="btn-toggle-size-panel" title="スライド解像度を変更">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="14" x="3" y="3" rx="2"/><path d="m9 9 3 3 3-3"/></svg>
+            <span id="label-current-resolution">1920 × 1080</span>
+          </button>
+
+          <!-- 開閉パネル -->
+          <div class="size-dropdown-panel" id="size-dropdown-panel">
+            <div class="size-dropdown-title">スライド実解像度</div>
+            <div class="size-slider-row">
+              <span class="size-field-label">幅</span>
+              <input type="range" id="range-canvas-width" min="100" max="1920" step="10" value="1920" class="size-range-slider" title="幅 (100〜1920px)">
+              <input type="number" id="input-canvas-width" value="1920" min="100" max="1920" step="10" class="size-num-input" title="幅を直接数値入力">
+            </div>
+            <div class="size-slider-row">
+              <span class="size-field-label">高</span>
+              <input type="range" id="range-canvas-height" min="100" max="1080" step="10" value="1080" class="size-range-slider" title="高さ (100〜1080px)">
+              <input type="number" id="input-canvas-height" value="1080" min="100" max="1080" step="10" class="size-num-input" title="高さを直接数値入力">
+            </div>
+            <div class="size-presets">
+              <button type="button" class="btn-chip" id="btn-preset-max" title="最大解像度 (1920×1080)">最大</button>
+              <button type="button" class="btn-chip" id="btn-preset-16-9" title="16:9 (1920×1080)">16:9</button>
+              <button type="button" class="btn-chip" id="btn-preset-4-3" title="4:3 (1440×1080)">4:3</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中央：ツール群（オブジェクト操作 ＆ 注釈描画） -->
+      <div class="header-center">
+        <!-- オブジェクトツール -->
+        <div class="tool-group">
+          <button type="button" class="tool-btn active" data-tool="select" title="選択・配置ツール（素材や文字の移動・拡大縮小）">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 3 7 18 3-7 7-3L3 3z"/><path d="m13 13 6 6"/></svg>
+          </button>
+          <button type="button" class="tool-btn" id="btn-add-title" title="見出しテキストを追加">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3"/><path d="M12 4v16"/><path d="M9 20h6"/></svg>
+          </button>
+          <button type="button" class="tool-btn" id="btn-add-body" title="本文テキストを追加">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- 注釈・描画ツール -->
+        <div class="tool-group">
+          <button type="button" class="tool-btn" data-tool="pen" title="フリーハンドペン">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="highlighter" title="蛍光ペン（半透明マーカー）">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h3l6-6"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="line" title="直線（Shiftで水平・垂直・45度）">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="arrow" title="矢印（Shiftで水平・垂直・45度）">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
+          </button>
+          <!-- 四角（枠線 / 塗りつぶし / 範囲消去） -->
+          <div class="tool-split-group" id="rect-tool-wrapper">
+            <button type="button" class="tool-btn split-main-btn" data-tool="rect" id="btn-tool-rect" title="四角（クリックで選択）">
+              <span id="icon-tool-rect"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></svg></span>
+            </button>
+            <button type="button" class="tool-btn split-caret-btn" id="btn-caret-rect" title="四角メニューを開く">
+              <span class="tool-caret">▾</span>
+            </button>
+            <div class="tool-dropdown-menu" id="menu-tool-rect">
+              <button type="button" class="tool-dropdown-item active" data-subtool="rect" title="枠線四角">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+                <span>枠線</span>
+              </button>
+              <button type="button" class="tool-dropdown-item" data-subtool="rect-fill" title="塗りつぶし四角">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect width="18" height="18" x="3" y="3" rx="2"/></svg>
+                <span>塗りつぶし</span>
+              </button>
+              <button type="button" class="tool-dropdown-item" data-subtool="rect-erase" title="四角の範囲内を消去">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"><rect width="18" height="18" x="3" y="3" rx="2"/><path stroke-dasharray="none" d="m8 8 8 8M16 8l-8 8"/></svg>
+                <span>範囲消去</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 円（枠線 / 塗りつぶし / 範囲消去） -->
+          <div class="tool-split-group" id="circle-tool-wrapper">
+            <button type="button" class="tool-btn split-main-btn" data-tool="circle" id="btn-tool-circle" title="円（クリックで選択）">
+              <span id="icon-tool-circle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg></span>
+            </button>
+            <button type="button" class="tool-btn split-caret-btn" id="btn-caret-circle" title="円メニューを開く">
+              <span class="tool-caret">▾</span>
+            </button>
+            <div class="tool-dropdown-menu" id="menu-tool-circle">
+              <button type="button" class="tool-dropdown-item active" data-subtool="circle" title="枠線円">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>
+                <span>枠線</span>
+              </button>
+              <button type="button" class="tool-dropdown-item" data-subtool="circle-fill" title="塗りつぶし円">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="12" r="10"/></svg>
+                <span>塗りつぶし</span>
+              </button>
+              <button type="button" class="tool-dropdown-item" data-subtool="circle-erase" title="円の範囲内を消去">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"><circle cx="12" cy="12" r="10"/><path stroke-dasharray="none" d="m8 8 8 8M16 8l-8 8"/></svg>
+                <span>範囲消去</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" class="tool-btn" data-tool="mosaic" title="モザイク（目隠し）">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3"/><rect width="7" height="7" x="14" y="3"/><rect width="7" height="7" x="14" y="14"/><rect width="7" height="7" x="3" y="14"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="eraser" title="消しゴム（書き加えた注釈線を消去）">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
+          </button>
+          <button type="button" class="tool-btn" data-tool="eyedropper" title="スポイト（右クリックでも即時取得可能）">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2a3 3 0 0 1 6 0c0 1.5-1 2.5-1 3.5h-4C10 4.5 9 3.5 9 2Z"/><line x1="7" y1="6" x2="17" y2="6"/><path d="M9 6v8l3 5 3-5V6"/><path d="M12 21a1 1 0 0 0 1-1c0-.6-1-1.5-1-1.5s-1 .9-1 1.5a1 1 0 0 0 1 1Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- スタイル設定（Snipping Tool風ポップオーバー：色＋波線プレビュー付きサイズスライダー） -->
+        <div class="style-popover-wrapper" id="style-popover-wrapper">
+          <button type="button" class="btn-style-trigger" id="btn-style-trigger" title="色と太さを設定">
+            <span class="style-color-dot" id="style-color-dot" style="background-color: #000000;"></span>
+            <span class="style-size-preview-indicator" id="style-size-indicator" style="height: 4px;"></span>
+            <span class="style-caret">▾</span>
+          </button>
+
+          <div class="style-popover-panel" id="style-popover-panel">
+            <!-- 色セクション -->
+            <div class="style-popover-section">
+              <div class="style-popover-header-row">
+                <span class="style-popover-title">色</span>
+                <label class="style-custom-color-picker" title="カスタムカラー選択">
+                  <input type="color" id="input-color" value="#000000">
+                  <span>カスタム</span>
+                </label>
+              </div>
+              <div class="style-palette-grid">
+                <button type="button" class="style-swatch active" data-color="#000000" style="background-color: #000000;" title="黒"></button>
+                <button type="button" class="style-swatch" data-color="#ffffff" style="background-color: #ffffff; border: 1px solid #cbd5e1;" title="白"></button>
+                <button type="button" class="style-swatch" data-color="#94a3b8" style="background-color: #94a3b8;" title="ライトグレー"></button>
+                <button type="button" class="style-swatch" data-color="#64748b" style="background-color: #64748b;" title="グレー"></button>
+                <button type="button" class="style-swatch" data-color="#475569" style="background-color: #475569;" title="スレート"></button>
+                <button type="button" class="style-swatch" data-color="#1e293b" style="background-color: #1e293b;" title="ダークグレー"></button>
+
+                <button type="button" class="style-swatch" data-color="#be185d" style="background-color: #be185d;" title="マゼンタ"></button>
+                <button type="button" class="style-swatch" data-color="#ef4444" style="background-color: #ef4444;" title="赤"></button>
+                <button type="button" class="style-swatch" data-color="#f97316" style="background-color: #f97316;" title="オレンジ"></button>
+                <button type="button" class="style-swatch" data-color="#f59e0b" style="background-color: #f59e0b;" title="アンバー"></button>
+                <button type="button" class="style-swatch" data-color="#eab308" style="background-color: #eab308;" title="黄"></button>
+                <button type="button" class="style-swatch" data-color="#facc15" style="background-color: #facc15;" title="明るい黄"></button>
+
+                <button type="button" class="style-swatch" data-color="#84cc16" style="background-color: #84cc16;" title="ライム"></button>
+                <button type="button" class="style-swatch" data-color="#22c55e" style="background-color: #22c55e;" title="明るい緑"></button>
+                <button type="button" class="style-swatch" data-color="#16a34a" style="background-color: #16a34a;" title="緑"></button>
+                <button type="button" class="style-swatch" data-color="#06b6d4" style="background-color: #06b6d4;" title="シアン"></button>
+                <button type="button" class="style-swatch" data-color="#0284c7" style="background-color: #0284c7;" title="スカイブルー"></button>
+                <button type="button" class="style-swatch" data-color="#2563eb" style="background-color: #2563eb;" title="青"></button>
+
+                <button type="button" class="style-swatch" data-color="#4f46e5" style="background-color: #4f46e5;" title="インディゴ"></button>
+                <button type="button" class="style-swatch" data-color="#7c3aed" style="background-color: #7c3aed;" title="バイオレット"></button>
+                <button type="button" class="style-swatch" data-color="#a855f7" style="background-color: #a855f7;" title="パープル"></button>
+                <button type="button" class="style-swatch" data-color="#d946ef" style="background-color: #d946ef;" title="フクシア"></button>
+                <button type="button" class="style-swatch" data-color="#ec4899" style="background-color: #ec4899;" title="ピンク"></button>
+                <button type="button" class="style-swatch" data-color="#78350f" style="background-color: #78350f;" title="ブラウン"></button>
+              </div>
+            </div>
+
+            <!-- サイズセクション（波線リアルタイムプレビュー ＋ スライダー） -->
+            <div class="style-popover-section">
+              <div class="style-popover-header-row">
+                <span class="style-popover-title">サイズ</span>
+                <span class="style-size-value-badge" id="style-size-value-badge">4</span>
+              </div>
+              <div class="style-wave-preview-box">
+                <svg id="style-wave-svg" viewBox="0 0 240 40" width="100%" height="40">
+                  <path id="style-wave-path" d="M 20 26 C 65 10, 105 10, 120 20 C 135 30, 175 30, 220 14" fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="style-slider-wrap">
+                <input type="range" id="input-pen-size" min="1" max="24" step="1" value="4" title="線の太さ">
+              </div>
+            </div>
+          </div>
+
+          <!-- 互換性維持のための非表示要素 -->
+          <div style="display: none;">
+            <select id="select-size">
+              <option value="2">細</option>
+              <option value="4" selected>普通</option>
+              <option value="8">太</option>
+              <option value="16">極太</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右側：レイヤーパネル・保存・出力アクション -->
+      <div class="header-right">
+        <!-- レイヤードロワートグル（アイコンのみ） -->
+        <button type="button" class="btn btn-secondary btn-icon active" id="btn-toggle-layers" title="レイヤー一覧パネルを開閉">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </button>
+
+        <!-- 操作ヘルプボタン -->
+        <button type="button" class="btn btn-secondary btn-icon" id="btn-help" title="操作・ショートカット一覧ヘルプ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </button>
+
+        <div class="divider"></div>
+
+        <!-- 履歴 -->
+        <button type="button" class="btn btn-secondary btn-icon" id="btn-undo" title="元に戻す (Ctrl+Z)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
+        </button>
+        <button type="button" class="btn btn-secondary btn-icon" id="btn-redo" title="やり直す (Ctrl+Y)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
+        </button>
+
+        <div class="divider"></div>
+
+        <!-- プロジェクト開く -->
+        <button type="button" class="btn btn-secondary" id="btn-open-project" title="保存したプロジェクトZIPを開く">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+          <span>開く</span>
+        </button>
+
+        <!-- 統合保存ドロップダウン -->
+        <div class="save-dropdown-wrapper" id="save-dropdown-wrapper">
+          <button type="button" class="btn btn-primary" id="btn-save-menu-toggle" title="保存メニュー（PNG画像保存・ZIP保存・コピー）">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            <span>保存</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+
+          <!-- ドロップダウンメニュー -->
+          <div class="save-dropdown-menu" id="save-dropdown-menu">
+            <button type="button" class="save-menu-item" id="btn-export-png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <div class="save-menu-text">
+                <span class="save-menu-title">PNG画像を保存</span>
+                <span class="save-menu-desc">設定した実解像度でダウンロード</span>
+              </div>
+            </button>
+            <button type="button" class="save-menu-item" id="btn-copy-png">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <div class="save-menu-text">
+                <span class="save-menu-title">画像をコピー</span>
+                <span class="save-menu-desc">クリップボードにコピー (Ctrl+C)</span>
+              </div>
+            </button>
+            <div class="save-menu-divider"></div>
+            <button type="button" class="save-menu-item" id="btn-save-project">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <div class="save-menu-text">
+                <span class="save-menu-title">プロジェクトZIPを保存</span>
+                <span class="save-menu-desc">後から再編集できるデータ (Ctrl+S)</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ワークスペース（素材倉庫 ＋ スライド作業エリア ＋ レイヤーパネル） -->
+    <div class="main-body">
+      <!-- 左サイドバー：素材倉庫 -->
+      <aside class="stock-sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+            <span>素材倉庫</span>
+          </div>
+          <span class="stock-count" id="stock-count">0件</span>
+        </div>
+
+        <div class="stock-scroll-container">
+          <!-- 追加素材セクション（D&D または Ctrl+V） -->
+          <div class="stock-section" id="stock-section-custom">
+            <div class="stock-section-header">
+              <span class="stock-section-title">追加素材</span>
+              <span class="stock-badge custom" id="stock-custom-count">0件</span>
+            </div>
+
+            <!-- 素材追加ドロップゾーン -->
+            <div class="stock-drop-area" id="stock-drop-area" title="画像ファイルをドロップ、または Ctrl+V でクリップボードから追加">
+              <input type="file" id="input-stock-file" accept="image/*" multiple style="display: none;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+              <div class="stock-drop-text">画像を追加</div>
+              <div class="stock-drop-sub">D&amp;D または Ctrl+V</div>
+            </div>
+
+            <div class="stock-grid stock-grid-custom" id="stock-grid-custom" style="display: none;">
+              <!-- ユーザー追加素材がある場合のみ動的描画 -->
+            </div>
+          </div>
+
+          <!-- 標準アイコン（SVG）セクション -->
+          <div class="stock-section">
+            <div class="stock-section-header">
+              <span class="stock-section-title">標準アイコン (SVG)</span>
+              <span class="stock-badge preset" id="stock-preset-count">56件</span>
+            </div>
+
+            <!-- ライブラリ切り替えスイッチ -->
+            <div class="stock-lib-switch-wrap">
+              <div class="stock-lib-switch">
+                <button type="button" class="stock-lib-btn active" data-lib="lucide" id="btn-lib-lucide">Lucide</button>
+                <button type="button" class="stock-lib-btn" data-lib="tabler" id="btn-lib-tabler">Tabler</button>
+              </div>
+            </div>
+
+            <!-- アイコン一覧グリッド -->
+            <div class="stock-grid" id="stock-grid-presets">
+              <!-- 動的生成 -->
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 中央：スライドキャンバス作業エリア -->
+      <main class="canvas-workspace" id="canvas-workspace">
+        <div class="slide-container-wrapper" id="slide-container-wrapper">
+          <!-- 実解像度比率を維持するスライド台紙 -->
+          <div class="slide-artboard" id="slide-artboard">
+            <!-- レイヤーコンテナ：オブジェクト（イラスト・テキスト）および各手書きCanvas層 -->
+            <div class="layer-objects" id="layer-objects"></div>
+
+            <!-- スナップ整列ガイド線レイヤー -->
+            <div class="snap-guides-layer" id="snap-guides-layer"></div>
+
+            <!-- 最前面描画入力・プレビュー用Canvas層 -->
+            <canvas class="draw-event-catcher" id="draw-event-catcher"></canvas>
+
+            <!-- 選択要素のフローティングクイック操作バー -->
+            <div class="floating-quick-toolbar" id="floating-quick-toolbar" style="display: none;"></div>
+          </div>
+        </div>
+
+        <!-- 下部操作ステータス・ヒントバー -->
+        <div class="status-hint-bar" id="status-hint-bar" style="display: none;">
+          <span class="status-hint-text" id="status-hint-text"></span>
+        </div>
+
+        <!-- ズーム表示切り替えインジケータ -->
+        <div class="zoom-floating-bar">
+          <button type="button" class="btn-chip" id="btn-zoom-out" title="縮小">&minus;</button>
+          <span class="zoom-display" id="zoom-display">Fit</span>
+          <button type="button" class="btn-chip" id="btn-zoom-in" title="拡大">&plus;</button>
+          <button type="button" class="btn-chip" id="btn-zoom-fit" title="画面に合わせる">Fit</button>
+        </div>
+      </main>
+
+      <!-- 右サイドバー：レイヤードロワー -->
+      <aside class="layers-sidebar" id="layers-sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>レイヤー</span>
+          </div>
+          <div class="layers-header-actions">
+            <button type="button" class="btn-chip" id="btn-add-drawing-layer" title="新規手書きレイヤーを追加">＋ 手書き追加</button>
+            <span class="stock-count" id="layers-count">0</span>
+            <button type="button" class="btn-icon-subtle" id="btn-close-layers" title="パネルを閉じる">&times;</button>
+          </div>
+        </div>
+
+        <!-- 選択中要素の重なり順操作ツールバー -->
+        <div class="layers-toolbar">
+          <button type="button" class="btn-chip" id="btn-layer-bring-front" title="最前面へ移動">最前面</button>
+          <button type="button" class="btn-chip" id="btn-layer-bring-forward" title="前面へ（1つ上へ）">&uarr; 前へ</button>
+          <button type="button" class="btn-chip" id="btn-layer-send-backward" title="背面へ（1つ下へ）">&darr; 後へ</button>
+          <button type="button" class="btn-chip" id="btn-layer-send-back" title="最背面へ移動">最背面</button>
+        </div>
+
+        <!-- レイヤーアイテムリスト（上: 最前面 〜 下: 最背面） -->
+        <div class="layers-list" id="layers-list">
+          <!-- 動的生成 -->
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- 確認ダイアログ -->
+  <div class="dialog-overlay" id="dialog-overlay" style="display: none;">
+    <div class="dialog-box">
+      <h3 class="dialog-title" id="dialog-title">確認</h3>
+      <p class="dialog-message" id="dialog-message"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" id="btn-dialog-cancel">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btn-dialog-ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- プロジェクトZIP読み込みモーダル -->
+  <div class="modal-overlay" id="modal-open-project" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+          <span>プロジェクトZIPの読み込み</span>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-open-modal" title="閉じる">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc">
+          保存したプロジェクトZIPファイルをドロップするか、ファイルを選択してください。
+        </p>
+        <div class="modal-section-file">
+          <input type="file" id="input-modal-json-file" accept=".zip" style="display: none;">
+          <div class="modal-file-drop" id="modal-file-drop" title="クリックしてファイル選択、またはZIPファイルをドロップ">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <div class="modal-file-drop-text">ZIPファイルを選択またはドロップ</div>
+            <div class="modal-file-drop-sub">slide_project_*.zip</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-open-modal">キャンセル</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- レイヤープロパティ編集モーダル -->
+  <div class="modal-overlay" id="modal-layer-props" style="display: none;">
+    <div class="modal-box modal-box-props">
+      <div class="modal-header">
+        <div class="modal-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>レイヤープロパティ編集</span>
+        </div>
+        <button type="button" class="btn-close-modal" id="btn-close-props-modal" title="閉じる">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- 概要行: サムネイル & ID -->
+        <div class="props-row props-row-header">
+          <div class="layer-preview" id="props-preview"></div>
+          <div class="props-field flex-1">
+            <span class="props-label">要素ID</span>
+            <input type="text" id="props-input-id" class="props-input" placeholder="識別子を入力">
+          </div>
+        </div>
+
+        <!-- 透過度スライダー -->
+        <div class="props-row">
+          <div class="props-field flex-1">
+            <div class="props-label-row">
+              <span class="props-label">不透明度</span>
+              <span class="props-value-badge" id="props-val-opacity">100%</span>
+            </div>
+            <div class="props-slider-wrap">
+              <input type="range" id="props-range-opacity" min="0" max="100" step="1" value="100" class="props-range">
+              <input type="number" id="props-num-opacity" min="0" max="100" step="1" value="100" class="props-input props-input-sm">
+              <span class="props-unit">%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 手書きレイヤー用の案内メッセージ -->
+        <div id="props-notice-drawing" class="props-notice" style="display: none;">
+          手書きレイヤーはスライド全体（全面キャンバス）として管理されます。
+        </div>
+
+        <!-- 座標・サイズ・縦横比（画像・テキスト要素用） -->
+        <div id="props-group-geometry">
+          <!-- 座標 -->
+          <div class="props-grid-2">
+            <div class="props-field">
+              <span class="props-label">横位置</span>
+              <div class="props-input-wrap">
+                <input type="number" id="props-input-x" class="props-input">
+                <span class="props-unit">px</span>
+              </div>
+            </div>
+            <div class="props-field">
+              <span class="props-label">縦位置</span>
+              <div class="props-input-wrap">
+                <input type="number" id="props-input-y" class="props-input">
+                <span class="props-unit">px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- サイズ (幅, 高さ) -->
+          <div class="props-grid-2">
+            <div class="props-field">
+              <span class="props-label">幅</span>
+              <div class="props-input-wrap">
+                <input type="number" id="props-input-width" min="10" class="props-input">
+                <span class="props-unit">px</span>
+              </div>
+            </div>
+            <div class="props-field">
+              <span class="props-label">高さ</span>
+              <div class="props-input-wrap">
+                <input type="number" id="props-input-height" min="10" class="props-input">
+                <span class="props-unit">px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 縦横比 & ロック -->
+          <div class="props-row props-row-ratio">
+            <label class="props-checkbox-label">
+              <input type="checkbox" id="props-check-lock-ratio" checked>
+              <span>縦横比を固定して変更</span>
+            </label>
+            <span class="props-meta-ratio" id="props-text-ratio">比率: -</span>
+          </div>
+
+          <!-- 回転・反転 -->
+          <div class="props-grid-2">
+            <div class="props-field">
+              <span class="props-label">回転角度</span>
+              <div class="props-input-wrap">
+                <input type="number" id="props-input-rotation" min="0" max="359" step="1" value="0" class="props-input">
+                <span class="props-unit">°</span>
+              </div>
+            </div>
+            <div class="props-field props-field-checkboxes">
+              <span class="props-label">反転</span>
+              <div class="props-checkbox-group">
+                <label class="props-checkbox-label">
+                  <input type="checkbox" id="props-check-flip-h">
+                  <span>左右反転</span>
+                </label>
+                <label class="props-checkbox-label">
+                  <input type="checkbox" id="props-check-flip-v">
+                  <span>上下反転</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- テキスト設定（テキスト要素専用） -->
+        <div id="props-group-text" class="props-group-section" style="display: none;">
+          <div class="props-section-heading">テキスト設定</div>
+
+          <!-- 文字サイズ -->
+          <div class="props-row">
+            <div class="props-field flex-1">
+              <div class="props-label-row">
+                <span class="props-label">文字サイズ</span>
+                <span class="props-value-badge" id="props-val-fontsize">32px</span>
+              </div>
+              <div class="props-slider-wrap">
+                <input type="range" id="props-range-fontsize" min="12" max="160" step="1" value="32" class="props-range">
+                <input type="number" id="props-input-fontsize" min="8" max="300" step="1" value="32" class="props-input props-input-sm">
+                <span class="props-unit">px</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 文字色 & 太さ -->
+          <div class="props-grid-2">
+            <div class="props-field">
+              <span class="props-label">文字色</span>
+              <div class="props-color-input-wrap">
+                <input type="color" id="props-color-text" class="props-color-picker" value="#1e293b">
+                <input type="text" id="props-color-text-hex" class="props-input" value="#1e293b">
+              </div>
+            </div>
+            <div class="props-field">
+              <span class="props-label">太さ</span>
+              <div class="props-checkbox-group" style="margin-top: 6px;">
+                <label class="props-checkbox-label">
+                  <input type="checkbox" id="props-check-bold">
+                  <span>太字にする</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 文字揃え -->
+          <div class="props-row">
+            <div class="props-field flex-1">
+              <span class="props-label">文字揃え</span>
+              <div class="props-align-btn-group" id="props-align-btn-group">
+                <button type="button" class="props-align-btn" data-align="left" title="左揃え">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                  <span>左揃え</span>
+                </button>
+                <button type="button" class="props-align-btn active" data-align="center" title="中央揃え">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg>
+                  <span>中央揃え</span>
+                </button>
+                <button type="button" class="props-align-btn" data-align="right" title="右揃え">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
+                  <span>右揃え</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-props-modal">キャンセル</button>
+        <button type="button" class="btn btn-primary" id="btn-apply-props-modal">
+          <span>適用</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 操作・ショートカットヘルプモーダル -->
+  <div class="modal-overlay" id="modal-help" style="display: none;">
+    <div class="modal-box modal-help-card">
+      <div class="modal-header">
+        <h3 class="modal-title">操作・キーボードショートカット一覧</h3>
+        <button type="button" class="modal-close" id="btn-close-help">&times;</button>
+      </div>
+      <div class="modal-body modal-help-body">
+        <div class="help-section">
+          <div class="help-section-title">オブジェクト操作（配置・選択・変形）</div>
+          <table class="help-table">
+            <tbody>
+              <tr><td><kbd>Ctrl</kbd> ＋ ドラッグ</td><td>選択中の要素（複数可）を引き出して複製</td></tr>
+              <tr><td>余白をドラッグ</td><td>矩形による複数要素の範囲選択</td></tr>
+              <tr><td><kbd>Shift</kbd> ＋ クリック</td><td>複数要素の追加選択 / 選択解除</td></tr>
+              <tr><td><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></td><td>選択要素を 1px 微移動（<kbd>Shift</kbd> 併用で 10px）</td></tr>
+              <tr><td><kbd>Alt</kbd> ＋ ドラッグ</td><td>スマート整列スナップを一時解除（1px単位で自由配置）</td></tr>
+              <tr><td><kbd>Shift</kbd> ＋ ドラッグ</td><td>水平または垂直方向に固定して移動</td></tr>
+              <tr><td><kbd>Delete</kbd> / <kbd>Backspace</kbd></td><td>選択中の要素（複数可）を削除</td></tr>
+              <tr><td>四隅の角をダブルクリック</td><td>テキスト枠を文字の長さに自動フィット</td></tr>
+              <tr><td>角の回転ハンドルをドラッグ</td><td>任意の角度に回転（<kbd>Shift</kbd> 併用で 15度刻み）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">書式・スタイル・履歴</div>
+          <table class="help-table">
+            <tbody>
+              <tr><td><kbd>Ctrl</kbd> ＋ <kbd>Alt</kbd> ＋ <kbd>C</kbd></td><td>選択要素の書式（スタイル）をコピー</td></tr>
+              <tr><td><kbd>Ctrl</kbd> ＋ <kbd>Alt</kbd> ＋ <kbd>V</kbd></td><td>コピーした書式を選択要素に適用</td></tr>
+              <tr><td><kbd>Ctrl</kbd> ＋ <kbd>Z</kbd></td><td>直前の操作を元に戻す</td></tr>
+              <tr><td><kbd>Ctrl</kbd> ＋ <kbd>Y</kbd></td><td>元に戻した操作をやり直す</td></tr>
+              <tr><td><kbd>Ctrl</kbd> ＋ <kbd>C</kbd></td><td>完成スライド画像をクリップボードへコピー</td></tr>
+              <tr><td><kbd>Ctrl</kbd> ＋ <kbd>S</kbd></td><td>プロジェクト一式を ZIP 保存</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">手書き注釈・図形ツール</div>
+          <table class="help-table">
+            <tbody>
+              <tr><td><kbd>Shift</kbd> ＋ ドラッグ</td><td>正方形・正円・45度刻みの直線・矢印を描画</td></tr>
+              <tr><td>キャンバス上で右クリック</td><td>クリック位置の色を即座にスポイト取得</td></tr>
+              <tr><td>四角・円の <kbd>▾</kbd> クリック</td><td>枠線 / 塗りつぶし / 範囲消去を切り替え</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="help-section">
+          <div class="help-section-title">画面操作・表示</div>
+          <table class="help-table">
+            <tbody>
+              <tr><td>スペース ＋ ドラッグ / 中ボタンドラッグ</td><td>キャンバスの自由パン（視点移動）</td></tr>
+              <tr><td><kbd>Ctrl</kbd> ＋ ホイール</td><td>キャンバスの拡大・縮小（ズーム）</td></tr>
+              <tr><td>ホイールスクロール</td><td>キャンバスの上下スクロール</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-dismiss-help">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 分割スクリプトの読み込み -->
+  <script src="./src/utils.js"></script>
+  <script src="./src/zip.js"></script>
+  <script src="./src/stock.js"></script>
+  <script src="./src/drawing.js"></script>
+  <script src="./src/layers.js"></script>
+  <script src="./src/quick-toolbar.js"></script>
+  <script src="./src/project-io.js"></script>
+  <script src="./src/self-test.js"></script>
+  <script src="./src/elements.js"></script>
+  <script src="./src/interaction.js"></script>
+  <script src="./src/main.js"></script>
+</body>
+</html>
