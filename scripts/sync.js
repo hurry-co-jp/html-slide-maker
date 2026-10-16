@@ -9,6 +9,16 @@ const __dirname = path.dirname(__filename);
 const rootDir = path.resolve(__dirname, '..');
 const templateDir = path.join(rootDir, 'template');
 
+export function getAvailableDecks() {
+  const localDeckBase = path.join(rootDir, 'deck');
+  if (!fs.existsSync(localDeckBase)) return [];
+  return fs.readdirSync(localDeckBase)
+    .filter(f => {
+      const full = path.join(localDeckBase, f);
+      return fs.statSync(full).isDirectory();
+    });
+}
+
 export function resolveDeckDir(deckArg) {
   if (!deckArg) return null;
 
