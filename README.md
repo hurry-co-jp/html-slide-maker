@@ -39,15 +39,13 @@ slide-maker/
 │   ├── css/                  # スライド基幹CSS
 │   ├── js/                   # ビューワー制御JS
 │   └── slides/               # スライドHTML格納用
-├── scripts/                  # 運用自動化スクリプト群
-│   ├── dev-server.js         # 空きポート自動割当・自動終了付き静的配信サーバー
-│   ├── sync.js               # 設定同期およびランタイム自己修復
-│   ├── shift.js              # スライド連番安全シフト
-│   ├── export-pdf.js         # 16:9 配布用PDF出力
-│   ├── check-slides.js       # レンダリング・改行崩れ自動検証
-│   └── import-builder.js     # ビルダーZIP一括取り込み
-└── references/               # 推奨HTMLレイアウトカタログ
-    └── layout-catalog.md     # カード型、対比、Canvas図解等の作例
+└── scripts/                  # 運用自動化スクリプト群
+    ├── dev-server.js         # 空きポート自動割当・自動終了付き静的配信サーバー
+    ├── sync.js               # 設定同期およびランタイム自己修復
+    ├── shift.js              # スライド連番安全シフト
+    ├── export-pdf.js         # 16:9 配布用PDF出力
+    ├── check-slides.js       # レンダリング・改行崩れ自動検証
+    └── import-builder.js     # ビルダーZIP一括取り込み
 ```
 
 ---
