@@ -63,7 +63,9 @@ console.log(`PDFエクスポートを開始します: ${path.basename(targetDeck
 const configUrl = `file://${configFilePath}`;
 const { slideDeckConfig } = await import(configUrl);
 
-const pdfFileName = `${slideDeckConfig.deckTitle || 'slide_deck'}.pdf`;
+const defaultPdfName = `${path.basename(targetDeckDir)}.pdf`;
+const rawPdfName = slideDeckConfig.pdfFileName || defaultPdfName;
+const pdfFileName = rawPdfName.endsWith('.pdf') ? rawPdfName : `${rawPdfName}.pdf`;
 const outputPdf = path.join(targetDeckDir, pdfFileName);
 
 const rawSlides = slideDeckConfig.slides || [];

@@ -29,7 +29,7 @@ slide-maker/
 ├── README.md                 # 本説明書
 ├── package.json              # 運用スクリプト定義
 ├── docs/slides/              # 付属スライド（公式解説・実例）
-│   └── practical-ai-slide-workflow/  # なぜHTMLスライドなのか（全14枚）
+│   └── practical-ai-slide-workflow/  # スライド作りを仕組みで楽にする話（全14枚 / PDF同梱）
 ├── builder/                  # GUI作図ツール（スライドビルダー）
 ├── template/                 # 成果物側へ展開される最小スライドランタイム
 │   ├── index.html            # ビューワー本体
@@ -52,12 +52,14 @@ slide-maker/
 
 ## 公式解説スライド（ショーケース）
 
-本システムには、**「なぜAI時代のスライド制作においてHTML標準技術が最適なのか」** を全14枚で体系的に解説した実例スライドが同梱されています。
+本システムには、実例スライドとして **「スライド作りを仕組みで楽にする話」**（全14枚）が同梱されています。
 
-以下のコマンドを実行することで、ブラウザ上で直接閲覧できます。
-```bash
-node scripts/dev-server.js --dir docs/slides/practical-ai-slide-workflow
-```
+- **ブラウザでの閲覧**:
+  ```bash
+  node scripts/dev-server.js --dir docs/slides/practical-ai-slide-workflow
+  ```
+- **配布用PDF**:
+  `docs/slides/practical-ai-slide-workflow/practical-ai-slide-workflow.pdf` を直接閲覧または配布できます。
 
 ---
 

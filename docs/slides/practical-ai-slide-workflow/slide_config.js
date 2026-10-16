@@ -3,7 +3,8 @@
  * ※ scripts/sync.js により自動同期・更新されます
  */
 export const slideDeckConfig = {
-  deckTitle: "スライド制作サンプル・リファレンス",
+  deckTitle: "スライド作りを仕組みで楽にする話",
+  pdfFileName: "practical-ai-slide-workflow.pdf",
   slides: [
   {
     "url": "slides/01_cover.html",
