@@ -7,9 +7,10 @@
   "scripts": {
     "viewer": "node scripts/dev-server.js",
     "sync": "node scripts/sync.js",
-    "export-pdf": "node scripts/export-pdf.js",
     "check": "node scripts/check-slides.js",
     "shift": "node scripts/shift.js",
+    "import-builder": "node scripts/import-builder.js",
+    "export-pdf": "node scripts/export-pdf.js",
     "dev": "node scripts/dev-server.js"
   }
 }

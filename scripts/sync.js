@@ -113,6 +113,14 @@ export function syncRuntimeFiles(targetDeckDir) {
       fs.copyFileSync(templatePkg, destPkg);
       console.log('  [自己修復] package.json を生成しました');
     }
+
+    // .gitignore の同期（存在しない場合のみ生成）
+    const templateGitignore = path.join(templateDir, '.gitignore');
+    const destGitignore = path.join(targetDeckDir, '.gitignore');
+    if (fs.existsSync(templateGitignore) && !fs.existsSync(destGitignore)) {
+      fs.copyFileSync(templateGitignore, destGitignore);
+      console.log('  [自己修復] .gitignore を生成しました');
+    }
   }
 
   // 2. 運用スクリプト群の同期（大元スキル自身と対象ディレクトリが異なる場合のみ同期）
