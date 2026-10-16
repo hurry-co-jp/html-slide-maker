@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>まとめ：AI時代のスライド制作</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .summary-page-container {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .main-quote-box {
+      background: #eff6ff;
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      padding: 1.4rem 2.5rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(37, 99, 235, 0.08);
+    }
+    .main-quote-label {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #1e40af;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.05em;
+    }
+    .main-quote-text {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .principles-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      padding: 0;
+    }
+    .principle-row {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.1rem 1.75rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .principle-tag {
+      background: #1e40af;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .principle-text {
+      font-size: 1.2rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .closing-text {
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #334155;
+      padding: 0.6rem 1rem;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>まとめ：AI時代のスライド制作</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="summary-page-container">
+        <!-- メインメッセージ枠 -->
+        <div class="main-quote-box">
+          <div class="main-quote-label">本日の核心</div>
+          <div class="main-quote-text">
+            スライドの思考やファクトは人間自身が深く掘り下げ、面倒な調整は仕組みとAIに任せる
+          </div>
+        </div>
+
+        <!-- 3つの実践ポイント -->
+        <ul class="principles-list">
+          <li class="principle-row">
+            <span class="principle-tag">実践 1</span>
+            <span class="principle-text"><strong>まず形にさせて思考を動かす:</strong> 雑なメモからAIに作らせた画面を見て初めて、抜けているファクトや伝えたい中身の違和感に気づける</span>
+          </li>
+          <li class="principle-row">
+            <span class="principle-tag">実践 2</span>
+            <span class="principle-text"><strong>設計書を挟んで対話し、人間が画面を直接いじらない:</strong> ファクトの注入と引き算に集中し、画面の微調整はAIに任せて手戻りの泥沼を防ぐ</span>
+          </li>
+          <li class="principle-row">
+            <span class="principle-tag">実践 3</span>
+            <span class="principle-text"><strong>HTMLの実務課題を仕組みで解消する:</strong> PDF化・固定比率・社内テンプレ再現で弱点を潰し、自動チェックや表現の自由度を活かす</span>
+          </li>
+        </ul>
+
+        <div class="closing-text">
+          人間は「何を伝えるか」の推敲に集中し、スライドを組み立てる作業の摩擦は仕組みでゼロにする
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

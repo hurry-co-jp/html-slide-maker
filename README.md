@@ -28,6 +28,8 @@ slide-maker/
 ├── SKILL.md                  # エージェント向け制作・運用プロトコル
 ├── README.md                 # 本説明書
 ├── package.json              # 運用スクリプト定義
+├── docs/slides/              # 付属スライド（公式解説・実例）
+│   └── practical-ai-slide-workflow/  # なぜHTMLスライドなのか（全14枚）
 ├── builder/                  # GUI作図ツール（スライドビルダー）
 ├── template/                 # 成果物側へ展開される最小スライドランタイム
 │   ├── index.html            # ビューワー本体
@@ -46,6 +48,17 @@ slide-maker/
 │   └── import-builder.js     # ビルダーZIP一括取り込み
 └── references/               # 推奨HTMLレイアウトカタログ
     └── layout-catalog.md     # カード型、対比、Canvas図解等の作例
+```
+
+---
+
+## 公式解説スライド（ショーケース）
+
+本システムには、**「なぜAI時代のスライド制作においてHTML標準技術が最適なのか」** を全14枚で体系的に解説した実例スライドが同梱されています。
+
+以下のコマンドを実行することで、ブラウザ上で直接閲覧できます。
+```bash
+node scripts/dev-server.js --dir docs/slides/practical-ai-slide-workflow
 ```
 
 ---

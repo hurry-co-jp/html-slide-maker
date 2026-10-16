@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>課題を克服した先にある「HTML生成ならではの大きなメリット」</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .slide-header h1 {
+      font-size: 2.15rem;
+    }
+    .benefits-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .showcase-layout {
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 2.2rem;
+      align-items: center;
+    }
+    .preview-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* 上段: 自動検査ターミナル */
+    .terminal-card {
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      font-family: ui-monospace, monospace;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .terminal-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .terminal-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .terminal-dot.red { background: #ef4444; }
+    .terminal-dot.yellow { background: #f59e0b; }
+    .terminal-dot.green { background: #10b981; }
+    .terminal-title {
+      font-size: 0.85rem;
+      color: #94a3b8;
+      margin-left: 0.4rem;
+    }
+    .terminal-command {
+      color: #38bdf8;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+    }
+    .terminal-output {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .terminal-pass {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    /* 下段: スライドビューアの機能自作モック */
+    .feature-mock-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.1rem 1.4rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .feature-mock-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+    .feature-mock-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .feature-mock-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    .feature-toolbar-demo {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+    }
+    .mock-btn {
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .mock-btn-primary {
+      background: #2563eb;
+      color: #ffffff;
+      border: 1px solid #1d4ed8;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
+    }
+    .mock-btn-sub {
+      background: #ffffff;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+    .feature-mock-caption {
+      font-size: 0.9rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* 右側: 4大メリットリスト */
+    .benefits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    .benefit-item {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 0.95rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .benefit-item-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #0284c7;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .benefit-item-desc {
+      font-size: 1.1rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>課題を克服した先にある「HTML生成ならではの大きなメリット」</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="benefits-wrapper">
+        <div class="showcase-layout">
+          <!-- 左側: 実装プレビューモック -->
+          <div class="preview-column">
+            <!-- 上段: Lintによる自動検査 -->
+            <div class="terminal-card">
+              <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">自動検査スクリプト (Lint)</span>
+              </div>
+              <div class="terminal-command">$ node scripts/check-slides.js</div>
+                Checking 14 slides...<br>
+                [PASS] 絵文字・左ボーダー禁止規約: 適合<br>
+                [PASS] 16:9レイアウト文字あふれ: なし<br>
+                <span class="terminal-pass">[PASS] すべての整合性チェックに合格</span>
+              </div>
+            </div>
+
+            <!-- 下段: スライドビューアの機能自作例 -->
+            <div class="feature-mock-card">
+              <div class="feature-mock-header">
+                <span class="feature-mock-title">実例：スライド画面の自作UI機能</span>
+                <span class="feature-mock-tag">機能自作</span>
+              </div>
+              <div class="feature-toolbar-demo">
+                <button class="mock-btn mock-btn-primary">PDFダウンロード</button>
+                <button class="mock-btn mock-btn-sub">全画面表示</button>
+                <button class="mock-btn mock-btn-sub">目次一覧</button>
+              </div>
+              <div class="feature-mock-caption">
+                「閲覧画面からPDFを一発で落としたい」などのちょっとした不便も、Web技術ですぐ画面内に自作実装できる
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側: 4大メリット -->
+          <ul class="benefits-list">
+            <li class="benefit-item">
+              <span class="benefit-item-title">① Lintのようなチェックツールを機械的に回せる</span>
+              <span class="benefit-item-desc">文字あふれやタグの不整合、禁止デザインをスクリプトで一括検証して目視確認漏れを撲滅できる</span>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-item-title">② ちょっとした不便は「機能を自作して解消」できる</span>
+              <span class="benefit-item-desc">スライド画面からのPDFダウンロードなど、プレゼンに必要な機能を自分たちの手で自由に追加できる</span>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-item-title">③ HTMLなので中に動的なWeb表現や生デモを埋め込める</span>
+              <span class="benefit-item-desc">静止画だけでなく、Web標準のCSSアニメーションやインタラクティブなUIを画面内で直接実演できる</span>
+            </li>
+            <li class="benefit-item">
+              <span class="benefit-item-title">④ ローカル環境なので、AIやツールを完全に自由に選べる</span>
+              <span class="benefit-item-desc">特定SaaSに囲い込まれず、好きなエディタ、最新の好きなLLM、手元のスクリプトを自由に併用できる</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="summary-banner">
+          <span>実務の課題さえクリアすれば、PowerPointや専用SaaSでは絶対に届かない圧倒的な自由度と拡張性が手に入る</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

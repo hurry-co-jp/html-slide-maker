@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>解決の土台 例えばこういう素朴な仕組み（Web標準スライド）</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .slide-header h1 {
+      font-size: 2.15rem;
+    }
+    .foundation-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .file-architecture-box {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .flow-step-bar {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.9rem 1.5rem;
+      font-size: 1.2rem;
+    }
+    .flow-tag {
+      font-family: ui-monospace, monospace;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+    .arrow-right-subtle {
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .traits-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      padding: 0 0.5rem;
+    }
+    .trait-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 1.2rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .trait-num {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 0.2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>解決の土台 例えばこういう素朴な仕組み（Web標準スライド）</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="foundation-wrapper">
+        <div class="file-architecture-box">
+          <!-- フローバー 1: 設計書 -->
+          <div class="flow-step-bar">
+            <span class="flow-tag">draft.md</span>
+            <span class="arrow-right-subtle">➔</span>
+            <span><strong>設計書（やりとりするもの）:</strong> 人間が文章を推敲し、具体的な表現イメージ（「対照表」「ループ図」など）を指定</span>
+          </div>
+
+          <!-- フローバー 2: 独立スライド -->
+          <div class="flow-step-bar">
+            <span class="flow-tag">slides/01_xxx.html</span>
+            <span class="arrow-right-subtle">➔</span>
+            <span><strong>成果物（1スライド1ファイル）:</strong> AIが設計書からピンポイントに生成・微調整。他のスライドに影響しない</span>
+          </div>
+
+          <!-- フローバー 3: アセット -->
+          <div class="flow-step-bar">
+            <span class="flow-tag">assets/</span>
+            <span class="arrow-right-subtle">➔</span>
+            <span><strong>画像置き場:</strong> 既存の構成図や手書きラフ画像をそのまま配置し、タグから直接参照</span>
+          </div>
+        </div>
+
+        <ul class="traits-list">
+          <li class="trait-item">
+            <span class="trait-num">1</span>
+            <span><strong>設計書とデザインが最初から分離されている:</strong> 原稿側で文章をいくら直しても、デザインが勝手に破綻しない</span>
+          </li>
+          <li class="trait-item">
+            <span class="trait-num">2</span>
+            <span><strong>1スライド1ファイルのモジュール構造:</strong> 気になる1枚だけをピンポイントでAIに指示でき、他を勝手に書き換えられない</span>
+          </li>
+          <li class="trait-item">
+            <span class="trait-num">3</span>
+            <span><strong>世界共通のWeb標準（HTML/CSS）:</strong> 構造とスタイルが明確に分かれているため、AIへのレイアウト指示が確実に通る</span>
+          </li>
+        </ul>
+
+        <div class="summary-banner">
+          <span>「このツールがすごい」のではない。「やりとりが成立する、オープンで素朴な環境であること」が重要</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

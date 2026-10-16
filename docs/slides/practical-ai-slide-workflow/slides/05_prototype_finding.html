@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思考を引き出す「叩き台」としてあえてまず作らせる</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .prototype-stage-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stage-canvas {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 520px;
+    }
+
+    /* 中央のAI生成叩き台モック（それっぽく完成しているが中身のないダメな例） */
+    .mock-slide-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 820px;
+      height: 450px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1.4rem 1.8rem;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 1;
+      opacity: 0.92;
+    }
+
+    .mock-header {
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.5rem;
+    }
+    .mock-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.3rem;
+    }
+    .mock-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .mock-subtitle {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-top: 0.15rem;
+    }
+    .mock-intro {
+      font-size: 1rem;
+      color: #475569;
+      line-height: 1.45;
+      margin: 0.4rem 0;
+    }
+    .mock-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .mock-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .mock-card-heading {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .mock-card-body {
+      font-size: 0.85rem;
+      color: #64748b;
+      line-height: 1.4;
+    }
+
+    /* 周囲の吹き出しカード（人間の気づき・ツッコミ） */
+    .callout-card {
+      position: absolute;
+      width: 440px;
+      background: #ffffff;
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      padding: 1rem 1.3rem;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.15);
+      z-index: 10;
+    }
+
+    .callout-top-left {
+      left: 50px;
+      top: 15px;
+    }
+
+    .callout-top-right {
+      right: 50px;
+      top: 15px;
+    }
+
+    .callout-bottom-left {
+      left: 50px;
+      bottom: 15px;
+    }
+
+    .callout-bottom-right {
+      right: 50px;
+      bottom: 15px;
+    }
+
+    .callout-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .callout-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .callout-label {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .callout-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1e293b;
+      line-height: 1.45;
+    }
+
+    .callout-quote {
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>思考を引き出す「叩き台」としてあえてまず作らせる</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="prototype-stage-wrapper">
+        <div class="stage-canvas">
+          <!-- 中央: AIが生成した典型的なダメスライドのモック（一見綺麗だが中身が抽象的） -->
+          <div class="mock-slide-center">
+            <div class="mock-header">
+              <span class="mock-tag">AI生成モック（初校）</span>
+              <div class="mock-title">次世代クラウドインフラ戦略の推進</div>
+              <div class="mock-subtitle">持続可能な成長と高可用性を支える基盤アーキテクチャ</div>
+            </div>
+            <div class="mock-intro">
+              最新の技術スタックを統合し、全社的なガバナンスと開発速度の両立を追求します。
+            </div>
+            <div class="mock-cards-row">
+              <div class="mock-card">
+                <div class="mock-card-heading">&#x1F680; 圧倒的なアジリティ</div>
+                <div class="mock-card-body">最新の自動化技術を導入し、迅速なデプロイと変更対応を可能にします。</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-card-heading">&#x1F4A1; 包括的な革新</div>
+                <div class="mock-card-body">クラウドネイティブ基盤への転換を加速し、組織全体のDXを推進します。</div>
+              </div>
+              <div class="mock-card">
+                <div class="mock-card-heading">&#x1F6E1;&#xFE0F; 堅牢な統制</div>
+                <div class="mock-card-body">高度なセキュリティ基準と標準化を徹底し、安全・安心な運用を確立します。</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 四方: 叩き台を見て湧き上がる気づき（モックの端に少し被せて配置） -->
+          <!-- 左上 -->
+          <div class="callout-card callout-top-left">
+            <div class="callout-badge-row">
+              <span class="callout-badge">気づき ①</span>
+              <span class="callout-label">生の実感が足りない</span>
+            </div>
+            <div class="callout-text">
+              「本当に伝えたいのはこんな一般論じゃない。<span class="callout-quote">あの深夜の障害対応で得た教訓</span>こそを伝えたいな」
+            </div>
+          </div>
+
+          <!-- 右上 -->
+          <div class="callout-card callout-top-right">
+            <div class="callout-badge-row">
+              <span class="callout-badge">気づき ②</span>
+              <span class="callout-label">ファクト・数値が欠落</span>
+            </div>
+            <div class="callout-text">
+              「抽象的な説明だけで説得力が足りないな。<span class="callout-quote">実測データと測定グラフ</span>を差し込みたい」
+            </div>
+          </div>
+
+          <!-- 左下 -->
+          <div class="callout-card callout-bottom-left">
+            <div class="callout-badge-row">
+              <span class="callout-badge">気づき ③</span>
+              <span class="callout-label">ストーリーの順序</span>
+            </div>
+            <div class="callout-text">
+              「いきなりツールの紹介から入るより、<span class="callout-quote">まず現場の課題から入ってツール紹介に繋げたい</span>な」
+            </div>
+          </div>
+
+          <!-- 右下 -->
+          <div class="callout-card callout-bottom-right">
+            <div class="callout-badge-row">
+              <span class="callout-badge">気づき ④</span>
+              <span class="callout-label">詰め込みすぎてぼやける</span>
+            </div>
+            <div class="callout-text">
+              「いろいろな要素を詰め込みすぎだな。<br>あれもこれも並べたせいで、<span class="callout-quote">一番伝えたいことがぼやけてしまっている</span>」
+            </div>
+          </div>
+        </div>
+
+        <!-- 下部サマリー -->
+        <div class="summary-banner">
+          <span>画面という「形」を見ることで初めて、頭の中にある本当に伝えるべきファクトや違和感が引き出される</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

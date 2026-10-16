@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>なぜ「形だけ整ったAIスライド」は伝わらないのか</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .ai-smell-layout {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* 上部: 左右2ペイン（実例プレビュー + 解説） */
+    .smell-content-row {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.5rem;
+      align-items: stretch;
+      flex: 1;
+      margin-bottom: 0.9rem;
+    }
+
+    /* 左側: ダメスライドの実例モック */
+    .mock-preview-container {
+      background: #f8fafc;
+      border: 2px dashed #94a3b8;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+    .mock-badge-line {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .mock-warning-badge {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      letter-spacing: 0.02em;
+    }
+    .mock-warning-caption {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+
+    /* モック内部（白い疑似スライド画面） */
+    .mock-inner-slide {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      flex: 1;
+    }
+    .mock-slide-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 0.4rem;
+    }
+    .mock-slide-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .mock-boxes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      margin-top: 0.2rem;
+    }
+    .mock-mini-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 0.55rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    .mock-card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .mock-card-text {
+      font-size: 0.78rem;
+      color: #64748b;
+      line-height: 1.35;
+    }
+
+    /* 右側: なぜ伝わらないのかの解説カード */
+    .critique-column {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      justify-content: center;
+    }
+    .critique-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+    }
+    .critique-badge {
+      align-self: flex-start;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+    .badge-text-critique {
+      background: #eff6ff;
+      color: #1e40af;
+      border: 1px solid #bfdbfe;
+    }
+    .badge-design-critique {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+    }
+    .critique-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.4;
+    }
+    .critique-desc {
+      font-size: 0.98rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .critique-highlight {
+      color: #2563eb;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>なぜ「形だけ整ったAIスライド」は伝わらないのか</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="ai-smell-layout">
+        <!-- 上部: 左右2ペイン（左：典型的なダメ例モック / 右：傾向解説） -->
+        <div class="smell-content-row">
+          <!-- 左側: AI生成の典型的なダメ例スライド -->
+          <div class="mock-preview-container">
+            <div class="mock-badge-line">
+              <span class="mock-warning-badge">典型的なNG例</span>
+              <span class="mock-warning-caption">AIが生成した「形は整っているが具体性に欠けるスライド」</span>
+            </div>
+            <div class="mock-inner-slide">
+              <div class="mock-slide-title">全社的DX推進におけるアジリティの最大化</div>
+              <div class="mock-slide-desc">
+                最新クラウド技術を活用し、組織全体のガバナンスと生産性を両立します。
+              </div>
+              <div class="mock-boxes-grid">
+                <div class="mock-mini-card">
+                  <div class="mock-card-title">&#x1F680; 俊敏性の向上</div>
+                  <div class="mock-card-text">迅速な意思決定と変更対応を可能にし、開発を加速。</div>
+                </div>
+                <div class="mock-mini-card">
+                  <div class="mock-card-title">&#x1F4A1; 包括的シナジー</div>
+                  <div class="mock-card-text">組織横断の連携を密にし、コラボレーションを創出。</div>
+                </div>
+                <div class="mock-mini-card">
+                  <div class="mock-card-title">&#x26A1; 運用の標準化</div>
+                  <div class="mock-card-text">ベストプラクティスを定着させ、安定稼働を追求。</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側: 2つの問題点解説 -->
+          <div class="critique-column">
+            <!-- 文章面 -->
+            <div class="critique-card">
+              <span class="critique-badge badge-text-critique">文章の傾向</span>
+              <div class="critique-title">抽象的なキーワードばかりで、具体性のない一般論</div>
+              <div class="critique-desc">
+                現場の実体験や具体的な数値・検証結果が含まれていないため、<br>
+                一見綺麗にまとまっていても<span class="critique-highlight">「結局何が言いたいのか」が相手に伝わらない</span>
+              </div>
+            </div>
+
+            <!-- デザイン面 -->
+            <div class="critique-card">
+              <span class="critique-badge badge-design-critique">デザインの傾向</span>
+              <div class="critique-title">とりあえず3枠を均等に並べただけのフラットな配置</div>
+              <div class="critique-desc">
+                どの項目も同じ強さで機械的に並んでしまうため、<br>
+                どれが最重要なのかという<span class="critique-highlight">文脈やメリハリが完全に消えてしまう</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下部サマリー -->
+        <div class="summary-banner">
+          <span>一発完成を目指して直接直すのではなく、このスライドを人間の思考を引き出す「叩き台」として活用する</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

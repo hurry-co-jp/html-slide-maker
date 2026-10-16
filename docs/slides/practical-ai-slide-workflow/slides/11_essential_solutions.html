@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>実務で日常的に使えるように用意した3つの仕組み</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .solutions-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .solution-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .solution-table th {
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 1.3rem;
+      font-weight: 700;
+      padding: 1.1rem 1.6rem;
+      border-bottom: 2px solid #cbd5e1;
+      text-align: left;
+    }
+    .solution-table th.col-issue {
+      width: 22%;
+      background: #f1f5f9;
+      color: #334155;
+      border-right: 1px solid #e2e8f0;
+    }
+    .solution-table th.col-goal {
+      width: 40%;
+      color: #0369a1;
+      border-right: 1px solid #e2e8f0;
+    }
+    .solution-table th.col-mechanism {
+      width: 38%;
+      color: #047857;
+    }
+    .solution-table td {
+      padding: 1.25rem 1.6rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 1.18rem;
+      line-height: 1.55;
+      vertical-align: middle;
+    }
+    .solution-table tr:last-child td {
+      border-bottom: none;
+    }
+    .solution-table td.col-issue-cell {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      border-right: 1px solid #e2e8f0;
+    }
+    .solution-table td.col-goal-cell {
+      color: #0f172a;
+      font-weight: 600;
+      border-right: 1px solid #e2e8f0;
+    }
+    .solution-table td.col-mechanism-cell {
+      color: #334155;
+    }
+    .strong-action {
+      font-weight: 700;
+      color: #0284c7;
+    }
+    .strong-feature {
+      font-weight: 700;
+      color: #059669;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>実務で日常的に使えるように用意した3つの仕組み</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="solutions-wrapper">
+        <table class="solution-table">
+          <thead>
+            <tr>
+              <th class="col-issue">直面した課題</th>
+              <th class="col-goal">できるようにしたこと（運用の実現）</th>
+              <th class="col-mechanism">用意した仕組み（機能）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-issue-cell">課題 ①<br>手軽に配布できない</td>
+              <td class="col-goal-cell">
+                <span class="strong-action">誰にでも1ファイルで渡せるようにした</span><br>
+                「制作はWeb、配布はPDF」として、関係者へ違和感なく手軽に渡せる運用を確立
+              </td>
+              <td class="col-mechanism-cell">
+                <span class="strong-feature">ワンコマンドでのPDF一括エクスポート</span><br>
+                全スライドを高精度で自動レンダリングし、単一の16:9 PDFを出力する機能
+              </td>
+            </tr>
+            <tr>
+              <td class="col-issue-cell">課題 ②<br>画面サイズで崩れる</td>
+              <td class="col-goal-cell">
+                <span class="strong-action">どの画面でも意図した見た目を完全保証した</span><br>
+                見る人のディスプレイ解像度やウィンドウ幅に関わらず、1ピクセルのズレもなく固定
+              </td>
+              <td class="col-mechanism-cell">
+                <span class="strong-feature">固定比率の自動スケーリング機構</span><br>
+                1920×1080の比率を維持したまま、画面に合わせて拡大縮小する表示エンジン
+              </td>
+            </tr>
+            <tr>
+              <td class="col-issue-cell">課題 ③<br>社内テンプレ非対応</td>
+              <td class="col-goal-cell">
+                <span class="strong-action">公式資料としてそのまま通るようにした</span><br>
+                ロゴ配置やコーポレートカラー、フッターなど、組織の規定フォーマットに忠実に対応
+              </td>
+              <td class="col-mechanism-cell">
+                <span class="strong-feature">公式テンプレートを再現したCSSテーマ基盤</span><br>
+                デザイン変数を一括定義し、会社標準の見た目をWeb上で精密に再現するスタイル設計
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="summary-banner">
+          <span>「どう作るか」だけでなく「どう届けるか」まで仕組みを整えることで、実務のプレゼンツールとして成立する</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AIへの丸投げ生成で起こりがちな特徴</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .cause-stack {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flow-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.25rem 2rem;
+    }
+    .flow-card.top {
+      border-color: #cbd5e1;
+      background: #f8fafc;
+    }
+    .flow-card.bottom {
+      border-color: #bfdbfe;
+      background: #eff6ff;
+    }
+    .flow-card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .flow-card.top .flow-card-title {
+      color: #334155;
+    }
+    .flow-card.bottom .flow-card-title {
+      color: #1e3a8a;
+    }
+    .flow-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      font-size: 1.2rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+    .flow-list li {
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    .flow-list li::before {
+      content: "―";
+      position: absolute;
+      left: 0;
+      color: #94a3b8;
+    }
+    .connector-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 0.5rem 0;
+    }
+    .connector-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 0.4rem 1.6rem;
+      border-radius: 9999px;
+      border: 1px solid #cbd5e1;
+    }
+    .arrow-down {
+      font-size: 1.4rem;
+      color: #2563eb;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>AIへの丸投げ生成で起こりがちな特徴</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="cause-stack">
+        <!-- 上段: AIの生成原理 -->
+        <div class="flow-card top">
+          <div class="flow-card-title">
+            <span>AIの生成原理：確率分布に基づいて「もっともらしい平均」を補完する</span>
+          </div>
+          <ul class="flow-list">
+            <li><strong>最大公約数的な概念補完:</strong> テーマを与えられると、学習データの中で最も出現頻度が高く、反論の出にくい一般的な言葉で隙間を埋めようとする</li>
+            <li><strong>角の立たない均質化:</strong> 「どこを一番主張したいか」という人間の主観的な重み付けがない場合、バランスの取れた無難な正論へと自然に収束していく</li>
+          </ul>
+        </div>
+
+        <!-- 中段: 処理と因果の矢印 -->
+        <div class="connector-row">
+          <div class="arrow-down">▼</div>
+          <div class="connector-text">「主観的な意図」や「メッセージの重み付け」を与えずに構成を丸投げした場合</div>
+          <div class="arrow-down">▼</div>
+        </div>
+
+        <!-- 下段: 出力される特徴 -->
+        <div class="flow-card bottom">
+          <div class="flow-card-title">
+            <span>出力される特徴：破綻はないが、誰の記憶にも残らない構成になりやすい</span>
+          </div>
+          <ul class="flow-list">
+            <li><strong>誰も否定できない正論の山:</strong> 「効率化」「品質向上」など、綺麗で正しい言葉ばかりが並び、そのスライドならではの独自の視点が見えなくなる</li>
+            <li><strong>重要度の均等化（フラット化）:</strong> すべての要素が同じ重さでバランスよく並んでしまうため、一番相手に伝えたい核心が埋もれてしまう</li>
+          </ul>
+        </div>
+
+        <div class="summary-banner">
+          <span>一発完成を求めて丸投げすると、形は綺麗でも誰の記憶にも残らない「中身のないスライド」が出力される</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

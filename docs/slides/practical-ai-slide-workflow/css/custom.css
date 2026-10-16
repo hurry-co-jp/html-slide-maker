@@ -1,0 +1,151 @@
+/* ===================================================
+   デッキ固有テーマ・カスタマイズ (css/custom.css)
+   実用AIスライド制作ワークフロー専用スタイル
+   =================================================== */
+
+:root {
+  --primary-color: #0284c7;
+  --primary-bg: #f0f9ff;
+  --primary-border: #bae6fd;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --border-subtle: #e2e8f0;
+  --bg-card: #f8fafc;
+  --bg-card-hover: #f1f5f9;
+}
+
+/* サマリーバナー（画面下部に配置する統一まとめ枠） */
+.summary-banner {
+  margin-top: 1.5rem;
+  padding: 1rem 1.75rem;
+  background: #f0f9ff;
+  border: 1px solid #bae6fd;
+  border-radius: 10px;
+  font-size: 1.25rem;
+  color: #0369a1;
+  font-weight: 600;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.summary-banner .badge {
+  background: #0284c7;
+  color: #ffffff;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 警告・アラートバナー */
+.alert-banner {
+  margin-top: 1.5rem;
+  padding: 1rem 1.75rem;
+  background: #fff1f2;
+  border: 1px solid #fecdd3;
+  border-radius: 10px;
+  font-size: 1.25rem;
+  color: #be123c;
+  font-weight: 600;
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.alert-banner .badge {
+  background: #e11d48;
+  color: #ffffff;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 端正なテーブルレイアウト */
+.standard-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 1.25rem;
+}
+
+.standard-table th {
+  background: #f1f5f9;
+  color: #1e293b;
+  font-weight: 700;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 2px solid #cbd5e1;
+  text-align: left;
+}
+
+.standard-table td {
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  color: #334155;
+  line-height: 1.55;
+  vertical-align: top;
+}
+
+.standard-table tr:last-child td {
+  border-bottom: none;
+}
+
+.standard-table tr:hover td {
+  background: #f8fafc;
+}
+
+/* ターミナル風コード枠 */
+.terminal-card {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  padding: 1.25rem 1.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: #f8fafc;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.terminal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #334155;
+}
+
+.terminal-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #475569;
+}
+.terminal-dot.red { background: #ef4444; }
+.terminal-dot.yellow { background: #f59e0b; }
+.terminal-dot.green { background: #10b981; }
+
+.terminal-title {
+  font-size: 0.95rem;
+  color: #94a3b8;
+  margin-left: 0.5rem;
+}
+
+.terminal-command {
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.terminal-output {
+  color: #94a3b8;
+  margin-left: 1.25rem;
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スライド作成のリアル 全体循環サイクル</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .loop-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .cycle-svg {
+      width: 100%;
+      height: 685px;
+      max-width: 1600px;
+      flex: 1;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>スライド作成のリアル 全体循環サイクル</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="loop-wrapper">
+        <svg class="cycle-svg" viewBox="0 -10 1600 760">
+          <defs>
+            <!-- 矢印マーカー -->
+            <marker id="arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" />
+            </marker>
+            <!-- カードのシャドウ -->
+            <filter id="card-shadow" x="-12%" y="-18%" width="128%" height="140%">
+              <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+            </filter>
+          </defs>
+
+          <!-- 背景の循環ガイド円 -->
+          <circle cx="800" cy="360" r="250" fill="none" stroke="#e2e8f0" stroke-width="3.5" stroke-dasharray="10 8" />
+
+          <!-- 円弧の矢印パス (時計回り) -->
+          <!-- 1 -> 2 -->
+          <path d="M 710 145 A 250 250 0 0 1 1060 205" fill="none" stroke="#0284c7" stroke-width="4.5" marker-end="url(#arrow)" />
+          <!-- 2 -> 3 -->
+          <path d="M 1150 295 A 250 250 0 0 1 1100 495" fill="none" stroke="#0284c7" stroke-width="4.5" marker-end="url(#arrow)" />
+          <!-- 3 -> 4 -->
+          <path d="M 940 590 A 250 250 0 0 1 660 590" fill="none" stroke="#0284c7" stroke-width="4.5" marker-end="url(#arrow)" />
+          <!-- 4 -> 5 -->
+          <path d="M 500 495 A 250 250 0 0 1 450 295" fill="none" stroke="#0284c7" stroke-width="4.5" marker-end="url(#arrow)" />
+          <!-- 5 -> 1 (フィードバック) -->
+          <path d="M 540 205 A 250 250 0 0 1 890 145" fill="none" stroke="#0284c7" stroke-width="4.5" marker-end="url(#arrow)" />
+
+          <!-- 中央コアメッセージ -->
+          <circle cx="800" cy="360" r="150" fill="#f0f9ff" stroke="#bae6fd" stroke-width="3" />
+          <text x="800" y="320" text-anchor="middle" font-size="24" font-weight="700" fill="#0284c7">思考と検証の核心</text>
+          <text x="800" y="365" text-anchor="middle" font-size="28" font-weight="800" fill="#0f172a">「形」にするからこそ</text>
+          <text x="800" y="405" text-anchor="middle" font-size="28" font-weight="800" fill="#0284c7">言いたい中身が磨かれる</text>
+
+          <!-- イラスト素材 (大型化・被りゼロ配置) -->
+          <!-- Step 1: 書類の山 (カード上部) -->
+          <image href="../assets/slides/02/doc-stack.png" x="730" y="-8" width="140" height="120" />
+
+          <!-- Step 2: 金塊 (カード右上) -->
+          <image href="../assets/slides/02/gold.png" x="1270" y="80" width="220" height="170" />
+
+          <!-- Step 3: 企画書とPCの男性 (カード右下) -->
+          <image href="../assets/slides/02/story-planning.png" x="1285" y="455" width="245" height="235" />
+
+          <!-- Step 4: パンチングマシン（叩き台） (カード左下) -->
+          <image href="../assets/slides/02/punch-prototype.png" x="70" y="445" width="265" height="245" />
+
+          <!-- Step 5: グラフと腕組み男性 (カード左上) -->
+          <image href="../assets/slides/02/charts-review.png" x="50" y="75" width="240" height="225" />
+
+          <!-- ステップカード (大型化・可読性向上) -->
+          <!-- Step 1 (上中央: ネタ探し・メモ) -->
+          <g transform="translate(800, 135)" filter="url(#card-shadow)">
+            <rect x="-160" y="-41" width="320" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="0" y="-8" text-anchor="middle" font-size="20" font-weight="800" fill="#0284c7">Step 1: ネタ探し・雑なメモ</text>
+            <text x="0" y="22" text-anchor="middle" font-size="15.5" font-weight="600" fill="#64748b">日々の業務や趣味に素材は眠っている</text>
+          </g>
+
+          <!-- Step 2 (右上: 価値の定義) -->
+          <g transform="translate(1180, 245)" filter="url(#card-shadow)">
+            <rect x="-155" y="-41" width="310" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="0" y="-8" text-anchor="middle" font-size="20" font-weight="800" fill="#0284c7">Step 2: 伝える価値の定義</text>
+            <text x="0" y="22" text-anchor="middle" font-size="15.5" font-weight="600" fill="#64748b">相手に届けるべき本質は何か</text>
+          </g>
+
+          <!-- Step 3 (右下: ストーリー検討・引き上げ) -->
+          <g transform="translate(1100, 545)" filter="url(#card-shadow)">
+            <rect x="-155" y="-41" width="310" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="0" y="-8" text-anchor="middle" font-size="20" font-weight="800" fill="#0284c7">Step 3: ストーリー検討</text>
+            <text x="0" y="22" text-anchor="middle" font-size="15.5" font-weight="600" fill="#64748b">どういう順序・展開で伝えるか</text>
+          </g>
+
+          <!-- Step 4 (左下: 叩き台作成・引き上げ) -->
+          <g transform="translate(500, 545)" filter="url(#card-shadow)">
+            <rect x="-155" y="-41" width="310" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="0" y="-8" text-anchor="middle" font-size="20" font-weight="800" fill="#0284c7">Step 4: 叩き台作成・デザイン</text>
+            <text x="0" y="22" text-anchor="middle" font-size="15.5" font-weight="600" fill="#64748b">まずはAIに40点で形にさせる</text>
+          </g>
+
+          <!-- Step 5 (左上: 検証・推敲) -->
+          <g transform="translate(420, 245)" filter="url(#card-shadow)">
+            <rect x="-155" y="-41" width="310" height="82" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="0" y="-8" text-anchor="middle" font-size="20" font-weight="800" fill="#0284c7">Step 5: 伝わるかの検証</text>
+            <text x="0" y="22" text-anchor="middle" font-size="15.5" font-weight="600" fill="#64748b">構成とデザインを疑い不足を発見</text>
+          </g>
+        </svg>
+
+        <div class="summary-banner" style="width: 100%;">
+          <span>スライド作成は直線的な作業ではなく、作っては戻る循環ループ。この往復をいかに低摩擦に回せるかが勝負</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

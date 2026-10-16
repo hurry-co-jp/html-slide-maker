@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>叩き台から質を引き上げる方法の例</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .slide-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .bullet-list {
+      gap: 1.25rem;
+      margin-top: 0.5rem;
+    }
+
+    .bullet-list > li {
+      font-size: 1.55rem;
+      padding-left: 2rem;
+    }
+
+    .sub-list {
+      margin-top: 0.4rem;
+      gap: 0.35rem;
+    }
+
+    .sub-list li {
+      font-size: 1.2rem;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* 4番目のハイライト項目 */
+    .bullet-list > li.highlight-item {
+      color: #0284c7;
+    }
+
+    .bullet-list > li.highlight-item .highlight-title {
+      color: #0284c7;
+      font-weight: 800;
+    }
+
+    .bullet-list > li.highlight-item .sub-list li {
+      color: #0369a1;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>叩き台から質を引き上げる方法の例</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <ul class="bullet-list">
+        <li>
+          安易なレイアウト定型を禁止する
+          <ul class="sub-list">
+            <li>「左右での対比」や「3つのカードを並べるデザイン」など、AIが思考停止で逃げがちなパターンを明示的に禁止する</li>
+          </ul>
+        </li>
+        <li>
+          抽象的な一般論を、現場の一次情報に差し替える
+          <ul class="sub-list">
+            <li>「効率化」「品質向上」といったAI特有の薄い言葉を排除し、実測値や体験談などのファクトを注入する</li>
+          </ul>
+        </li>
+        <li>
+          余計な要素を削ぎ落とし、1つの主張に絞り込む
+          <ul class="sub-list">
+            <li>AIが隙間埋めで並べた情報を思い切って引き算し、一番伝えたい核となるメッセージを際立たせる</li>
+          </ul>
+        </li>
+        <li class="highlight-item">
+          <span class="highlight-title">言葉で指示するのをやめ、大雑把なラフを渡して修正させる</span>
+          <ul class="sub-list">
+            <li>文章でレイアウトを指示するのをやめ、手描きの配置ラフを渡してAIに読み取らせる</li>
+          </ul>
+        </li>
+      </ul>
+
+      <!-- 下部サマリー -->
+      <div class="summary-banner" style="width: 100%;">
+        <span>叩き台を手作業でいじるのではなく、制約の指定やラフの提示によってAIの出力を正しい方向へ誘導する</span>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

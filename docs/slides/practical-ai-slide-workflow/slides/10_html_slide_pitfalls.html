@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>現場で直面するHTMLスライドの3つの課題</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .pitfalls-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .walls-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+    .wall-card {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 1.15rem 1.75rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.25rem;
+    }
+    .wall-tag {
+      background: #f1f5f9;
+      color: #1e3a8a;
+      border: 1px solid #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 0.35rem 0.85rem;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .wall-content {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .wall-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .wall-desc {
+      font-size: 1.15rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>現場で直面するHTMLスライドの3つの課題</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="pitfalls-wrapper">
+        <div style="font-size: 1.25rem; color: #475569; font-weight: 500;">
+          HTMLスライドは柔軟な一方、実務で日常的に使うためには避けて通れないハードルがある
+        </div>
+
+        <div class="walls-container">
+          <!-- 課題1 -->
+          <div class="wall-card">
+            <span class="wall-tag">課題 ①</span>
+            <div class="wall-content">
+              <span class="wall-title">単一ファイルとして手軽に配布できない</span>
+              <span class="wall-desc">HTML、CSS、画像、JSが複数ファイルに分かれており、PowerPointのように1ファイルで共有しにくい。<br>相手にZIP一式を送って解凍してもらうわけにはいかない</span>
+            </div>
+          </div>
+
+          <!-- 課題2 -->
+          <div class="wall-card">
+            <span class="wall-tag">課題 ②</span>
+            <div class="wall-content">
+              <span class="wall-title">画面サイズや解像度によってレイアウトが崩れる</span>
+              <span class="wall-desc">閲覧者のディスプレイやウィンドウ幅によって文字あふれや改行ズレが発生する。<br>見る人によって見た目が変わるリスクがある</span>
+            </div>
+          </div>
+
+          <!-- 課題3 -->
+          <div class="wall-card">
+            <span class="wall-tag">課題 ③</span>
+            <div class="wall-content">
+              <span class="wall-title">会社指定のPowerPointテンプレートにそのまま載せられない</span>
+              <span class="wall-desc">ロゴ配置やコーポレートカラー、フォント規定など、組織で定められた公式テンプレートの要件を満たす必要がある。<br>フォーマット違反にならずに使える仕組みが欠かせない</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="summary-banner">
+          <span>手軽な配布、画面サイズに依存しない固定表示、社内フォーマット対応という3点を解決することが不可欠になる</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>

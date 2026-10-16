@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>思考と成果物の間に「AIとやりとりするもの」を置く</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+  <style>
+    .slide-header h1 {
+      font-size: 2.1rem;
+    }
+    .flow-wrapper {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .workflow-svg {
+      width: 100%;
+      height: 670px;
+      max-width: 1650px;
+      flex: 1;
+      overflow: visible;
+    }
+  </style>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1>思考と成果物の間に「AIとやりとりするもの」を置く</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <div class="flow-wrapper">
+        <svg class="workflow-svg" viewBox="0 0 1600 670">
+          <defs>
+            <!-- 矢印マーカー (青) -->
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0284c7" />
+            </marker>
+            <!-- 矢印マーカー (濃い青) -->
+            <marker id="arrow-dark" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a" />
+            </marker>
+            <!-- カードのシャドウ -->
+            <filter id="box-shadow" x="-10%" y="-15%" width="125%" height="135%">
+              <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.06" />
+            </filter>
+          </defs>
+
+          <!-- ================= 矢印フロー ================= -->
+          <!-- 1. 思考 -> 設計書 (右上向き) -->
+          <path d="M 320 220 L 485 170" fill="none" stroke="#0f172a" stroke-width="3.5" marker-end="url(#arrow-dark)" />
+          <g transform="translate(390, 175)">
+            <rect x="-48" y="-18" width="96" height="36" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+            <text x="0" y="6" text-anchor="middle" font-size="18" font-weight="800" fill="#334155">言語化</text>
+          </g>
+
+          <!-- 2. 設計書 -> AI (参照: 右下向き) -->
+          <path d="M 720 230 L 830 320" fill="none" stroke="#0284c7" stroke-width="4.5" marker-end="url(#arrow-blue)" />
+          <g transform="translate(780, 260)">
+            <rect x="-48" y="-18" width="96" height="36" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+            <text x="0" y="6" text-anchor="middle" font-size="18" font-weight="800" fill="#0284c7">参照</text>
+          </g>
+
+          <!-- 3. AI -> スライド (生成: 右向き) -->
+          <path d="M 1060 380 L 1195 380" fill="none" stroke="#0284c7" stroke-width="4.5" marker-end="url(#arrow-blue)" />
+          <g transform="translate(1125, 350)">
+            <rect x="-48" y="-18" width="96" height="36" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="2" />
+            <text x="0" y="6" text-anchor="middle" font-size="18" font-weight="800" fill="#0284c7">生成</text>
+          </g>
+
+          <!-- 4. スライド -> 設計書へのリターンループ (フィードバックして同期) -->
+          <!-- 下部U字ループパス (太い青線・角丸) -->
+          <path d="M 1370 525 L 1370 600 Q 1370 615 1355 615 L 615 615 Q 600 615 600 600 L 600 335"
+                fill="none" stroke="#0284c7" stroke-width="4.5" stroke-dasharray="10 6" marker-end="url(#arrow-blue)" />
+
+          <!-- リターンループのハイライトバッジ (中央下) -->
+          <g transform="translate(985, 615)" filter="url(#box-shadow)">
+            <rect x="-140" y="-24" width="280" height="48" rx="24" fill="#0284c7" />
+            <text x="0" y="7" text-anchor="middle" font-size="20.5" font-weight="800" fill="#ffffff">
+              フィードバックして同期
+            </text>
+          </g>
+
+          <!-- ================= 4つの主要要素 ================= -->
+
+          <!-- 1. 左側: 人間の思考・アイデア -->
+          <g transform="translate(195, 90)" filter="url(#box-shadow)">
+            <rect x="-150" y="-32" width="300" height="64" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
+            <text x="0" y="8" text-anchor="middle" font-size="23" font-weight="800" fill="#0f172a">人間の思考・アイデア</text>
+          </g>
+          <image href="../assets/slides/08/human-idea.png" x="80" y="145" width="230" height="230" />
+          <text x="195" y="405" text-anchor="middle" font-size="20" font-weight="700" fill="#334155">
+            実務の文脈・体験・リアルなデータ
+          </text>
+
+          <!-- 2. 中央上: 設計書（中間成果物） 【最重要ハブ】 -->
+          <g transform="translate(600, 35)" filter="url(#box-shadow)">
+            <rect x="-110" y="-32" width="220" height="64" rx="10" fill="#eff6ff" stroke="#0284c7" stroke-width="2.5" />
+            <text x="0" y="8" text-anchor="middle" font-size="22" font-weight="800" fill="#0284c7">
+              中間成果物
+            </text>
+          </g>
+          <image href="../assets/slides/08/design-doc.png" x="500" y="80" width="200" height="230" />
+          <g transform="translate(600, 310)">
+            <rect x="-195" y="-21" width="390" height="42" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+            <text x="0" y="7" text-anchor="middle" font-size="19.5" font-weight="800" fill="#1e293b">
+              人間とAIが共有する「唯一の設計書」
+            </text>
+          </g>
+
+          <!-- 3. 中央下: AIの参照・生成 -->
+          <image href="../assets/slides/08/ai-generator.png" x="830" y="270" width="230" height="235" />
+          <g transform="translate(945, 520)" filter="url(#box-shadow)">
+            <rect x="-150" y="-28" width="300" height="56" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2" />
+            <text x="0" y="7" text-anchor="middle" font-size="20" font-weight="800" fill="#334155">
+              AIが設計書を読み取り具現化
+            </text>
+          </g>
+
+          <!-- 4. 右側: スライド成果物 -->
+          <g transform="translate(1370, 210)" filter="url(#box-shadow)">
+            <rect x="-140" y="-32" width="280" height="64" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2.2" />
+            <text x="0" y="8" text-anchor="middle" font-size="24" font-weight="800" fill="#065f46">
+              スライド成果物
+            </text>
+          </g>
+          <image href="../assets/slides/08/slides-result.png" x="1210" y="255" width="320" height="260" />
+        </svg>
+
+        <!-- 下部サマリー -->
+        <div class="summary-banner" style="width: 100%;">
+          <span>直接スライドを手動で編集しない。AIとやりとりする中間成果物を挟むことで、AIとの協働が成立する</span>
+        </div>
+      </div>
+    </main>
+
+    <footer class="slide-footer">
+      <span class="footer-left"></span>
+      <span class="footer-page"></span>
+    </footer>
+  </div>
+</body>
+</html>
