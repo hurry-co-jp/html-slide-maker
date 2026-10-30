@@ -17,18 +17,21 @@
 
 ## 2. 操作コマンド（ローカル実行）
 
-本ディレクトリ内では、引数なしで以下のコマンドを実行して作業を進めてください。
+本ディレクトリ内では、以下のコマンドを実行して作業を進めてください。
 
-- **プレビューサーバー起動**: `pnpm viewer`
-- **目次・枚数・ランタイムの自動同期**: `pnpm sync`（編集後は必ず実行すること）
-- **表示崩れ・規約検証**: `pnpm check`
+- **プレビューサーバー起動**: `node scripts/dev-server.js`
+- **目次・枚数・ランタイムの自動同期**: `node scripts/sync.js`（編集後は必ず実行すること）
+- **表示崩れ・規約検証**: `node scripts/check-slides.js`
 - **スライドの順序並び替え**: `node scripts/move.js --from <移動元番号> --to <移動先番号>`
 - **スライドの途中挿入・削除**:
-  - 挿入: `node scripts/shift.js insert --index <挿入番号> [--slug <識別名>]`
+  - 挿入: `node scripts/shift.js insert --index <挿入番号> [--slug <識別名>] [--type <bullet|divider|image>]`
+    - `bullet`（標準箇条書き・デフォルト）
+    - `divider`（中扉・タイトル中央配置）
+    - `image`（フル画面画像・表紙やエンドカード用）
   - 削除: `node scripts/shift.js remove --index <削除番号>`
-- **サムネイル画像一括撮影**: `pnpm capture`（単体撮影: `pnpm capture -- --page <番号>`）
-- **ビルダー作図ZIPの取り込み**: `pnpm run import-builder -- --file <ZIPパス> --index <番号>`
-- **配布用PDFの一括出力**: `pnpm export-pdf`
+- **サムネイル画像一括撮影**: `node scripts/capture-slides.js`（単体撮影: `node scripts/capture-slides.js --page <番号>`）
+- **ビルダー作図ZIPの取り込み**: `node scripts/import-builder.js --file <ZIPパス> --index <番号>`
+- **配布用PDFの一括出力**: `node scripts/export-pdf.js`
 
 ---
 
@@ -39,9 +42,16 @@
 - **左ボーダー強調の禁止**: カード等の左端のみに色付きボーダーを付与するスタイルは使用せず、全体を囲む繊細なボーダーを用います。
 - **テーマ**: 清潔感のあるライトテーマ固定（白または淡いグレー背景）とします。
 - **相対パスの厳守**: ファイルやリンク指定に環境依存の絶対パス（`file:///`, `/home/` 等）を記述してはなりません。
+- **基底スタイルの優先原則**:
+  - `css/base.css` に定義されている標準クラス（`.bullet-list`、`.sub-list` 等）を最優先で使用してください。
+  - 標準の箇条書きや見出しで表現できる構造に対して、スライド個別（`<style>` タグ内）で独自のリストクラスや余白・装飾スタイルを勝手に再定義してはなりません。
+- **スライドタイトル（`h1`）の長さ**:
+  - 意図しない改行を防ぎ原則1行に収めるため、 **全角25文字相当（全角＝1、半角英数＝0.5換算で合計25文字程度）** を目安に簡潔に推敲してください。文字種の統一は不要です。
+- **プレゼンテーション全体のタイトル**:
+  - デッキ全体の正式名称は `slide_config.js` の `deckTitle` に設定してください（PDF出力やビューアのタイトルに反映されます）。表紙スライドの `<title>` は「表紙」のままで構いません。
 
 ---
 
 ## 4. 完了の定義
 
-スライドの追加・編集作業を行った後は、必ず `pnpm sync` を実行し、`slide_config.js` と `slide_config.css` の更新が正常に完了したことを確認してください。
+スライドの追加・編集作業を行った後は、必ず `node scripts/sync.js` を実行し、`slide_config.js` と `slide_config.css` の更新が正常に完了したことを確認してください。

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { runSync, resolveDeckDir, getAvailableDecks } from './sync.js';
+import { runSync, resolveDeckDir, getAvailableDecks, findSkillRootDir } from './sync.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,8 +12,10 @@ function showHelpAndExit(errorMessage = '') {
     console.error(`エラー: ${errorMessage}\n`);
   }
   console.log('使用方法:');
-  console.log('  スライド途中挿入: node scripts/shift.js insert --index <挿入番号> [--slug <識別名>] [--dir <ディレクトリ>]');
+  console.log('  スライド途中挿入: node scripts/shift.js insert --index <挿入番号> [--slug <識別名>] [--type <bullet|divider|image>] [--dir <ディレクトリ>]');
   console.log('    例: node scripts/shift.js insert --index 5 --slug topic_detail');
+  console.log('    例: node scripts/shift.js insert --index 5 --slug section_title --type divider');
+  console.log('    例: node scripts/shift.js insert --index 1 --slug cover_image --type image');
   console.log('  スライド削除:     node scripts/shift.js remove --index <削除番号> [--dir <ディレクトリ>]');
   console.log('    例: node scripts/shift.js remove --index 5');
   console.log('\n※ ディレクトリ未指定時はカレントディレクトリを自動対象とします。');
@@ -34,6 +36,7 @@ try {
       deck: { type: 'string', short: 'd' },
       index: { type: 'string', short: 'i' },
       slug: { type: 'string', short: 's' },
+      type: { type: 'string', short: 't' },
       help: { type: 'boolean', short: 'h' }
     },
     allowPositionals: false // 位置引数を厳格に禁止
@@ -63,7 +66,7 @@ if (isNaN(targetIndex) || targetIndex <= 0) {
 }
 
 const slideSlug = values.slug || 'new_slide';
-
+const slideType = values.type || 'bullet';
 
 const slidesDir = path.join(targetDeckDir, 'slides');
 
@@ -87,8 +90,62 @@ function getSlideFiles() {
     .sort((a, b) => a.num - b.num);
 }
 
+function getTemplateContent(type, slug) {
+  const skillRootDir = findSkillRootDir();
+  const templatePath = path.join(skillRootDir, 'templates', `${type}.html`);
+
+  if (fs.existsSync(templatePath)) {
+    const raw = fs.readFileSync(templatePath, 'utf-8');
+    return raw
+      .replaceAll('{{title}}', slug)
+      .replaceAll('{{slug}}', slug);
+  }
+
+  // フォールバック（従来通りの箇条書きテンプレート）
+  return `<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${slug}</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/slide.js"></script>
+</head>
+<body>
+  <div class="slide-container">
+    <header class="slide-header">
+      <h1 class="slide-title">${slug}</h1>
+      <div class="slide-logo"></div>
+    </header>
+
+    <main class="slide-content">
+      <ul class="bullet-list">
+        <li>
+          主要な論点やトピックの提示
+          <ul class="sub-list">
+            <li>詳細な補足情報や具体的な背景の解説</li>
+            <li>論拠となる事実やデータの提示</li>
+          </ul>
+        </li>
+        <li>
+          施策やアクションプランの要点
+          <ul class="sub-list">
+            <li>次のステップへ繋がる具体的な実行項目</li>
+            <li>関係者との連携方針や期待される効果</li>
+          </ul>
+        </li>
+      </ul>
+    </main>
+
+    <footer class="slide-footer"></footer>
+  </div>
+</body>
+</html>
+`;
+}
+
 async function handleInsert() {
-  console.log(`スライド挿入処理を開始: インデックス ${targetIndex} (${slideSlug}) in ${path.basename(targetDeckDir)}`);
+  console.log(`スライド挿入処理を開始: インデックス ${targetIndex} (${slideSlug}, type: ${slideType}) in ${path.basename(targetDeckDir)}`);
 
   const files = getSlideFiles();
   // targetIndex 以上のファイルを降順（末尾から）にシフト
@@ -118,52 +175,10 @@ async function handleInsert() {
   const createdFileName = `${String(targetIndex).padStart(2, '0')}_${slideSlug}.html`;
   const createdFilePath = path.join(slidesDir, createdFileName);
 
-  const templateContent = `<!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${slideSlug}</title>
-  <link rel="stylesheet" href="../css/style.css">
-  <script src="../js/slide.js"></script>
-</head>
-<body>
-  <div class="slide-container">
-    <header class="slide-header">
-      <h1>${slideSlug}</h1>
-      <div class="slide-logo"></div>
-    </header>
-
-    <main class="slide-content">
-      <ul class="bullet-list">
-        <li>
-          主要な論点やトピックの提示
-          <ul class="sub-list">
-            <li>詳細な補足情報や具体的な背景の解説</li>
-            <li>論拠となる事実やデータの提示</li>
-          </ul>
-        </li>
-        <li>
-          施策やアクションプランの要点
-          <ul class="sub-list">
-            <li>次のステップへ繋がる具体的な実行項目</li>
-            <li>関係者との連携方針や期待される効果</li>
-          </ul>
-        </li>
-      </ul>
-    </main>
-
-    <footer class="slide-footer">
-      <span class="footer-left"></span>
-      <span class="footer-page"></span>
-    </footer>
-  </div>
-</body>
-</html>
-`;
+  const templateContent = getTemplateContent(slideType, slideSlug);
 
   fs.writeFileSync(createdFilePath, templateContent, 'utf-8');
-  console.log(`新規スライドを作成しました: ${createdFileName}`);
+  console.log(`新規スライドを作成しました: ${createdFileName} (type: ${slideType})`);
 
   // 設定と枚数を即座に同期
   await runSync(targetDeckDir);
