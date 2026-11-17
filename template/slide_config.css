@@ -11,4 +11,14 @@
   --total-slides: "1";
   /* true: 分母を表示 ("2 / 6"), false: 分母を非表示 ("2" のみ) */
   --show-total-slides: true;
+
+  /* 表紙設定 (slides/01_cover.html で使用) */
+  --cover-bg-image: url('./assets/cover.png');
+  --cover-title: "スライドプレゼンテーション見本";
+  --cover-date: "2026/01/01";
+  --cover-company: "株式会社〇〇";
+  /* 任意項目（空文字 "" にすると非表示） */
+  --cover-division: "";
+  --cover-department: "";
+  --cover-presenter: "";
 }

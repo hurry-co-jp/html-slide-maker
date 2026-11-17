@@ -1,0 +1,116 @@
+/* ===================================================
+   表紙基盤スタイル (css/cover/base.css)
+   ※ 表紙スライド共通の骨格・配置ルールです。
+   ※ 原則として直接編集せず、css/cover/custom.css 等で上書きしてください。
+   =================================================== */
+
+.cover-slide {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.cover-bg-image {
+  position: absolute;
+  inset: 0;
+  background-image: var(--cover-bg-image), url('../../assets/cover.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+.cover-layout {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20rem 5rem 3.5rem 5rem;
+}
+
+.cover-main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 85%;
+}
+
+.cover-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  white-space: pre-line;
+  margin: 0;
+}
+
+.cover-divider {
+  width: 58%;
+  min-width: 28rem;
+  height: 1px;
+  background: #94a3b8;
+  margin: 0.85rem 0 0.8rem 0;
+}
+
+.cover-date {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #334155;
+  letter-spacing: 0.03em;
+}
+
+.cover-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cover-org {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.cover-company {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 0.2rem;
+}
+
+.cover-division:empty,
+.cover-department:empty,
+.cover-presenter:empty,
+.cover-copyright:empty {
+  display: none;
+}
+
+.cover-division,
+.cover-department,
+.cover-presenter {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.cover-copyright {
+  position: absolute;
+  left: 1.6rem;
+  bottom: 0.9rem;
+  z-index: 1;
+  font-size: 0.75rem;
+  color: #64748b;
+}

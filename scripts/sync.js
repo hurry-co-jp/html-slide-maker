@@ -86,6 +86,8 @@ export function syncRuntimeFiles(targetDeckDir) {
     const runtimeFiles = [
       { src: 'css/base.css', dest: 'css/base.css' },
       { src: 'css/style.css', dest: 'css/style.css' },
+      { src: 'css/cover/base.css', dest: 'css/cover/base.css' },
+      { src: 'css/cover/style.css', dest: 'css/cover/style.css' },
       { src: 'js/slide.js', dest: 'js/slide.js' }
     ];
 
@@ -120,6 +122,16 @@ export function syncRuntimeFiles(targetDeckDir) {
     if (fs.existsSync(templateGitignore) && !fs.existsSync(destGitignore)) {
       fs.copyFileSync(templateGitignore, destGitignore);
       console.log('  [自己修復] .gitignore を生成しました');
+    }
+
+    // css/cover/custom.css の同期（存在しない場合のみ生成）
+    const templateCoverCustom = path.join(templateDir, 'css/cover/custom.css');
+    const destCoverCustom = path.join(targetDeckDir, 'css/cover/custom.css');
+    if (fs.existsSync(templateCoverCustom) && !fs.existsSync(destCoverCustom)) {
+      const destDir = path.dirname(destCoverCustom);
+      if (!fs.existsSync(destDir)) fs.mkdirSync(destDir, { recursive: true });
+      fs.copyFileSync(templateCoverCustom, destCoverCustom);
+      console.log('  [自己修復] css/cover/custom.css を生成しました');
     }
 
     // AGENTS.md の同期（存在しない場合のみ生成）
